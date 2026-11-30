@@ -1,6 +1,6 @@
 # 🥚 蛋壳影院 - 同步报告
 
-**同步时间**: 2026-11-29 20:30:34 UTC
+**同步时间**: 2026-11-30 08:21:48 UTC
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
-- **保留站点**: 67 个 ✅
+- **保留站点**: 66 个 ✅
 - **移除站点**: 95 个 🗑️
 - **通用首页校验**: 32 个分类，20 条影片，详情和封面请求通过；保留原首页标识
 - **搜索接口检查**: {'working': 7, 'unsupported': 3, 'unavailable': 4, 'ignores_keyword': 1}
@@ -23,6 +23,7 @@
 - 配置 • 中心
 - 本地 • 视频
 - 新片 • 预告
+- ACFun • 合集
 - 哔哩 • 合集
 - 哔哩 • 视频
 - 玩偶 • 4K
@@ -38,7 +39,6 @@
 - 指南 • 4K
 - 小丑 • 4K
 - 茉莉 • 4K
-- 爱盼 • 4K
 - ... 还有 75 个
 
 ---
@@ -47,7 +47,7 @@
 
 - **来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
-- **保留站点**: 75 个 ✅
+- **保留站点**: 74 个 ✅
 - **移除站点**: 87 个 🗑️
 - **搜索接口检查**: {'working': 7, 'unsupported': 3, 'unavailable': 4, 'ignores_keyword': 1}
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 天涯 — unsupported
