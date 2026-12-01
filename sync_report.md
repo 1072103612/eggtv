@@ -1,6 +1,6 @@
 # 🥚 蛋壳影院 - 同步报告
 
-**同步时间**: 2026-11-30 08:21:48 UTC
+**同步时间**: 2026-12-01 02:02:07 UTC
 
 ---
 
@@ -9,7 +9,7 @@
 - **来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **保留站点**: 66 个 ✅
-- **移除站点**: 95 个 🗑️
+- **移除站点**: 96 个 🗑️
 - **通用首页校验**: 32 个分类，20 条影片，详情和封面请求通过；保留原首页标识
 - **搜索接口检查**: {'working': 7, 'unsupported': 3, 'unavailable': 4, 'ignores_keyword': 1}
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 天涯 — unsupported
@@ -18,11 +18,12 @@
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 率率[直连] — unsupported
 - **重命名**: 新闪雷 • MP4 → 蛋壳影院备用首页
 
-**移除的站点** (共 95 个):
+**移除的站点** (共 96 个):
 - 搜索 • 豆瓣
 - 配置 • 中心
 - 本地 • 视频
 - 新片 • 预告
+- 红果 • 短剧
 - ACFun • 合集
 - 哔哩 • 合集
 - 哔哩 • 视频
@@ -38,8 +39,7 @@
 - 搬运 • 4K
 - 指南 • 4K
 - 小丑 • 4K
-- 茉莉 • 4K
-- ... 还有 75 个
+- ... 还有 76 个
 
 ---
 
@@ -47,7 +47,7 @@
 
 - **来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
-- **保留站点**: 74 个 ✅
+- **保留站点**: 75 个 ✅
 - **移除站点**: 87 个 🗑️
 - **搜索接口检查**: {'working': 7, 'unsupported': 3, 'unavailable': 4, 'ignores_keyword': 1}
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 天涯 — unsupported
