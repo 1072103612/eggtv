@@ -2,7 +2,8 @@
   "summary": {
     "working": 7,
     "unsupported": 3,
-    "unavailable": 5
+    "unavailable": 4,
+    "ignores_keyword": 1
   },
   "disabled_search": [
     {
@@ -302,21 +303,29 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "非你莫属2026",
-            "童话里的爆笑小故事",
-            "开心锤锤",
+            "万古神帝",
+            "大医本草堂",
             "唐三与小舞的日常",
-            "大医本草堂"
+            "第三调解室",
+            "假面骑士ZZZ"
           ],
           "keyword": "流浪地球"
         },
         {
-          "status": "error",
-          "message": "failed to fetch http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10001 milliseconds with 4003 bytes received",
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "万古神帝",
+            "大医本草堂",
+            "唐三与小舞的日常",
+            "第三调解室",
+            "假面骑士ZZZ"
+          ],
           "keyword": "肖申克"
         }
       ],
-      "status": "unavailable",
+      "status": "ignores_keyword",
       "disabled_reason": "ignores_keyword"
     },
     {
@@ -485,5 +494,5 @@
   ],
   "version": 1,
   "profile": "tvbox",
-  "checked_at": "2026-12-08T02:00:05.777712+00:00"
+  "checked_at": "2026-12-08T18:25:16.455624+00:00"
 }
