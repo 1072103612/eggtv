@@ -6,7 +6,12 @@ const path = require('path');
   const settings = JSON.parse(fs.readFileSync(path.join(root, 'eggtv_sync.json')));
   const base = settings.repo.raw_base.replace(/\/$/, '') + '/';
   const config = JSON.parse(fs.readFileSync(path.join(root, 'tvbox_config.json')));
-  const url = config.sites.find(s => s.type === 3 && s.api.endsWith('/drpy2.min.js')).api;
+  const site = config.sites.find(s => s.type === 3 && s.api.endsWith('/drpy2.min.js'));
+  if (!site) {
+    console.log('No legacy drpy engine in the published configuration.');
+    return;
+  }
+  const url = site.api;
   const createContext = () => vm.createContext({console, URL, TextEncoder, TextDecoder, print: () => {}, setTimeout, clearTimeout, btoa, atob,
     joinUrl: (base, relative) => new URL(relative, base).href});
   let context = createContext();

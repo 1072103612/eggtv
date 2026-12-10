@@ -27,8 +27,8 @@ class CompleteCdnTests(unittest.TestCase):
             (root / 'config.json').write_text(original)
             build(root)
             payload = json.loads((root / 'config_accelerated.json').read_text())
-            self.assertTrue(payload['spider'].startswith('https://cdn.jsdelivr.net/gh/owner/tv@main/jar/'))
-            parent_path = root / payload['api'].split('@main/')[1]
+            self.assertTrue(payload['spider'].startswith('https://ghfast.top/https://raw.githubusercontent.com/owner/tv/main/jar/'))
+            parent_path = root / payload['api'].split('/owner/tv/main/')[1]
             body = parent_path.read_text()
             self.assertNotIn(pages, body)
             self.assertEqual(hashlib.sha256(body.encode()).hexdigest(), parent_path.parent.name)

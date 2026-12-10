@@ -1,4 +1,4 @@
-"""Build complete jsDelivr subscriptions, including nested JavaScript modules."""
+"""Build complete accelerated subscriptions, including nested JavaScript modules."""
 import hashlib
 import json
 import re
@@ -10,7 +10,7 @@ def build(root):
     settings = json.loads((root / 'eggtv_sync.json').read_text())
     repo = settings['repo']
     pages = repo['raw_base'].rstrip('/')
-    cdn = f"https://cdn.jsdelivr.net/gh/{repo['github_repo']}@{repo.get('branch', 'main')}"
+    cdn = f"https://ghfast.top/https://raw.githubusercontent.com/{repo['github_repo']}/{repo.get('branch', 'main')}"
     pattern = re.compile(re.escape(pages) + r'/deps/[0-9a-f]{64}/[^\s\"\'<>;)]+')
     converted = {}
     visiting = set()
