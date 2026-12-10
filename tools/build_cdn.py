@@ -6,11 +6,11 @@ from pathlib import Path
 from urllib.parse import quote, unquote
 
 
-def build(root):
+def build(root, proxy="https://ghfast.top", suffix="_accelerated"):
     settings = json.loads((root / 'eggtv_sync.json').read_text())
     repo = settings['repo']
     pages = repo['raw_base'].rstrip('/')
-    cdn = f"https://ghfast.top/https://raw.githubusercontent.com/{repo['github_repo']}/{repo.get('branch', 'main')}"
+    cdn = f"{proxy}/https://raw.githubusercontent.com/{repo['github_repo']}/{repo.get('branch', 'main')}"
     pattern = re.compile(re.escape(pages) + r'/deps/[0-9a-f]{64}/[^\s\"\'<>;)]+')
     converted = {}
     visiting = set()
@@ -43,7 +43,7 @@ def build(root):
     outputs = []
     for profile in settings['profiles'].values():
         source = root / profile['publish_output']
-        output = source.with_name(source.stem + '_accelerated.json')
+        output = source.with_name(source.stem + suffix + '.json')
         payload = json.loads(rewrite(source.read_text()))
         output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n')
         outputs.append(output)
@@ -51,5 +51,6 @@ def build(root):
 
 
 if __name__ == '__main__':
-    for output in build(Path(__file__).resolve().parent.parent):
+    root = Path(__file__).resolve().parent.parent
+    for output in build(root) + build(root, 'https://gh-proxy.com', '_accelerated_alt'):
         print(output.name)

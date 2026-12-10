@@ -36,3 +36,7 @@ class CompleteCdnTests(unittest.TestCase):
             self.assertEqual((root / 'config.json').read_text(), original)
             build(root)
             self.assertEqual(json.loads((root / 'config_accelerated.json').read_text()), payload)
+            build(root, 'https://gh-proxy.com', '_accelerated_alt')
+            alternate = (root / 'config_accelerated_alt.json').read_text()
+            self.assertIn('https://gh-proxy.com/https://raw.githubusercontent.com/', alternate)
+            self.assertNotIn('ghfast.top', alternate)
