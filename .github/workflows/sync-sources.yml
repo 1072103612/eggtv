@@ -6,6 +6,7 @@ on:
     paths:
       - eggtv_sync.json
       - tools/eggtv_sync.py
+      - tools/build_cdn.py
       - tools/eggtv_speedtest.py
       - tools/eggtv_search.py
       - tools/drpy-compat-prefix.js
@@ -68,6 +69,9 @@ jobs:
           else
             python3 tools/eggtv_sync.py --no-proxy sync --all
           fi
+
+      - name: Build complete accelerated subscriptions
+        run: python3 tools/build_cdn.py
 
       - name: Validate prepared configuration files
         run: |
