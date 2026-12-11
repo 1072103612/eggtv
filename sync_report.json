@@ -1,10 +1,10 @@
 {
-  "sync_time": "2026-12-10T22:43:04.091977+00:00",
+  "sync_time": "2026-12-11T15:05:47.630038+00:00",
   "profiles": [
     {
       "name": "jsm",
       "source": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
-      "sites_kept": 63,
+      "sites_kept": 64,
       "sites_removed": 89,
       "removed_sites": [
         "搜索 • 豆瓣",
@@ -104,7 +104,7 @@
       "changed_files": [
         "search_health_jsm.json",
         "jar/jsm_spider.jar",
-        "jar/mirror-1972f82698e0c02cbbdeeb7081c4a2f4.jar",
+        "jar/mirror-ace1ab7192d06f9b897e6da908d2aa63.jar",
         "deps/df4ab0877978c8b744139aca49d90922394d49067623a699203ecad660b99b98/dual.js",
         "deps/de6bfa43253d79f18e1a9ee1e3cc7165d0da095462d1a6ed4d23177bf9f93005/360影视.js",
         "deps/580c9179b9a17a1030aac98efdf558dc0abf2c1024b7535fed91d66cdf0a5ef4/优酷.js",
@@ -141,10 +141,9 @@
       ],
       "search": {
         "summary": {
-          "working": 7,
+          "working": 10,
           "unsupported": 3,
-          "unavailable": 4,
-          "ignores_keyword": 1
+          "ignores_keyword": 3
         },
         "disabled_search": [
           {
@@ -166,6 +165,16 @@
             "key": "率率",
             "name": "影视 • 率率[直连]",
             "reason": "unsupported"
+          },
+          {
+            "key": "wujin",
+            "name": "影视 • 无尽",
+            "reason": "ignores_keyword"
+          },
+          {
+            "key": "zuidazy",
+            "name": "影视 • 最大",
+            "reason": "ignores_keyword"
           }
         ]
       },
@@ -179,7 +188,7 @@
     {
       "name": "tvbox",
       "source": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
-      "sites_kept": 72,
+      "sites_kept": 73,
       "sites_removed": 80,
       "removed_sites": [
         "配置 • 中心",
@@ -270,7 +279,7 @@
       "changed_files": [
         "search_health_tvbox.json",
         "jar/tvbox_spider.jar",
-        "jar/mirror-1972f82698e0c02cbbdeeb7081c4a2f4.jar",
+        "jar/mirror-ace1ab7192d06f9b897e6da908d2aa63.jar",
         "deps/df4ab0877978c8b744139aca49d90922394d49067623a699203ecad660b99b98/dual.js",
         "deps/de6bfa43253d79f18e1a9ee1e3cc7165d0da095462d1a6ed4d23177bf9f93005/360影视.js",
         "deps/580c9179b9a17a1030aac98efdf558dc0abf2c1024b7535fed91d66cdf0a5ef4/优酷.js",
@@ -306,10 +315,10 @@
       ],
       "search": {
         "summary": {
-          "working": 7,
+          "working": 10,
           "unsupported": 3,
-          "unavailable": 4,
-          "ignores_keyword": 1
+          "unavailable": 1,
+          "ignores_keyword": 2
         },
         "disabled_search": [
           {
@@ -331,6 +340,16 @@
             "key": "率率",
             "name": "影视 • 率率[直连]",
             "reason": "unsupported"
+          },
+          {
+            "key": "wujin",
+            "name": "影视 • 无尽",
+            "reason": "ignores_keyword"
+          },
+          {
+            "key": "zuidazy",
+            "name": "影视 • 最大",
+            "reason": "ignores_keyword"
           }
         ]
       },

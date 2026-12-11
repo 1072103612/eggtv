@@ -1,9 +1,9 @@
 {
   "summary": {
-    "working": 7,
+    "working": 10,
     "unsupported": 3,
-    "unavailable": 4,
-    "ignores_keyword": 1
+    "unavailable": 1,
+    "ignores_keyword": 2
   },
   "disabled_search": [
     {
@@ -25,6 +25,16 @@
       "key": "率率",
       "name": "影视 • 率率[直连]",
       "reason": "unsupported"
+    },
+    {
+      "key": "wujin",
+      "name": "影视 • 无尽",
+      "reason": "ignores_keyword"
+    },
+    {
+      "key": "zuidazy",
+      "name": "影视 • 最大",
+      "reason": "ignores_keyword"
     }
   ],
   "sources": [
@@ -194,26 +204,6 @@
       "disabled_reason": "unsupported"
     },
     {
-      "key": "卧龙资源",
-      "name": "影视 • 卧龙资源[直连]",
-      "api": "https://wolongzyw.com/api.php/provide/vod/?ac=list",
-      "type": 1,
-      "probe": "catalog-list-v1",
-      "samples": [
-        {
-          "status": "error",
-          "message": "mismatched tag: line 14, column 2",
-          "keyword": "流浪地球"
-        },
-        {
-          "status": "error",
-          "message": "mismatched tag: line 14, column 2",
-          "keyword": "肖申克"
-        }
-      ],
-      "status": "unavailable"
-    },
-    {
       "key": "U酷资源風",
       "name": "影视 • 尤酷[直连]",
       "api": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
@@ -303,90 +293,22 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "假面骑士ZZZ",
             "小明和外星阿绿的搞笑日常",
             "爱情保卫战2026",
-            "日月凌空",
-            "大医本草堂"
+            "开心锤锤",
+            "唐三与小舞的日常",
+            "追捕"
           ],
           "keyword": "流浪地球"
         },
         {
-          "status": "ok",
-          "count": 20,
-          "matches": [],
-          "sample": [
-            "假面骑士ZZZ",
-            "小明和外星阿绿的搞笑日常",
-            "爱情保卫战2026",
-            "日月凌空",
-            "大医本草堂"
-          ],
+          "status": "error",
+          "message": "failed to fetch http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
           "keyword": "肖申克"
         }
       ],
-      "status": "ignores_keyword",
+      "status": "unavailable",
       "disabled_reason": "ignores_keyword"
-    },
-    {
-      "key": "金蝉采集",
-      "name": "影视 • 金蝉",
-      "api": "https://zy.jinchancaiji.com/api.php/provide/vod",
-      "type": 1,
-      "probe": "catalog-list-v1",
-      "samples": [
-        {
-          "status": "error",
-          "message": "failed to fetch https://zy.jinchancaiji.com/api.php/provide/vod?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (6) Could not resolve host: zy.jinchancaiji.com",
-          "keyword": "流浪地球"
-        },
-        {
-          "status": "error",
-          "message": "failed to fetch https://zy.jinchancaiji.com/api.php/provide/vod?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (6) Could not resolve host: zy.jinchancaiji.com",
-          "keyword": "肖申克"
-        }
-      ],
-      "status": "unavailable"
-    },
-    {
-      "key": "小绵阳采集",
-      "name": "影视 • 小绵阳",
-      "api": "https://vs.okcdn100.top/api.php/provide/vod",
-      "type": 1,
-      "probe": "catalog-list-v1",
-      "samples": [
-        {
-          "status": "error",
-          "message": "failed to fetch https://vs.okcdn100.top/api.php/provide/vod?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (22) The requested URL returned error: 404",
-          "keyword": "流浪地球"
-        },
-        {
-          "status": "error",
-          "message": "failed to fetch https://vs.okcdn100.top/api.php/provide/vod?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (22) The requested URL returned error: 404",
-          "keyword": "肖申克"
-        }
-      ],
-      "status": "unavailable"
-    },
-    {
-      "key": "789采集",
-      "name": "789采集",
-      "api": "https://zy.jinchancaiji.com/api.php/provide/vod/",
-      "type": 1,
-      "probe": "catalog-list-v1",
-      "samples": [
-        {
-          "status": "error",
-          "message": "failed to fetch https://zy.jinchancaiji.com/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (6) Could not resolve host: zy.jinchancaiji.com",
-          "keyword": "流浪地球"
-        },
-        {
-          "status": "error",
-          "message": "failed to fetch https://zy.jinchancaiji.com/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (6) Could not resolve host: zy.jinchancaiji.com",
-          "keyword": "肖申克"
-        }
-      ],
-      "status": "unavailable"
     },
     {
       "key": "率率",
@@ -490,9 +412,211 @@
         }
       ],
       "status": "working"
+    },
+    {
+      "key": "juliang",
+      "name": "影视 • 巨量",
+      "api": "https://api.juliang.live/api/provide/vod/",
+      "type": 1,
+      "probe": "catalog-list-v1",
+      "samples": [
+        {
+          "status": "ok",
+          "count": 10,
+          "matches": [
+            "流浪地球3（上）",
+            "流浪地球之大夏战狼",
+            "流浪地球3 预告片",
+            "流浪地球[电影解说]",
+            "流浪地球2[电影解说]",
+            "流浪地球2：再次冒险",
+            "流浪地球2",
+            "流浪地球",
+            "流浪地球3(上)（预告片）",
+            "流浪地球2[预告片]"
+          ],
+          "sample": [
+            "流浪地球3（上）",
+            "流浪地球之大夏战狼",
+            "流浪地球3 预告片",
+            "流浪地球[电影解说]",
+            "流浪地球2[电影解说]"
+          ],
+          "keyword": "流浪地球"
+        },
+        {
+          "status": "ok",
+          "count": 6,
+          "matches": [
+            "肖申克的救赎 The Shawshank Redemption[电影解说]",
+            "肖申克的救赎",
+            "肖申克的救赎【影视解说】",
+            "肖申克的救赎[电影解说]",
+            "肖申克的救赎 4K",
+            "肖申克的救赎国语4K"
+          ],
+          "sample": [
+            "肖申克的救赎 The Shawshank Redemption[电影解说]",
+            "肖申克的救赎",
+            "肖申克的救赎【影视解说】",
+            "肖申克的救赎[电影解说]",
+            "肖申克的救赎 4K"
+          ],
+          "keyword": "肖申克"
+        }
+      ],
+      "status": "working"
+    },
+    {
+      "key": "wujin",
+      "name": "影视 • 无尽",
+      "api": "https://api.wujinapi.com/api.php/provide/vod/",
+      "type": 1,
+      "probe": "catalog-list-v1",
+      "samples": [
+        {
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "恶魔纹章",
+            "情人与黑帮",
+            "爱丽丝",
+            "槲寄生谋杀案第三季",
+            "12月11日 26-27赛季NBA常规赛 火箭VS快船"
+          ],
+          "keyword": "流浪地球"
+        },
+        {
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "恶魔纹章",
+            "情人与黑帮",
+            "爱丽丝",
+            "槲寄生谋杀案第三季",
+            "12月11日 26-27赛季NBA常规赛 火箭VS快船"
+          ],
+          "keyword": "肖申克"
+        }
+      ],
+      "status": "ignores_keyword",
+      "disabled_reason": "ignores_keyword"
+    },
+    {
+      "key": "modu",
+      "name": "影视 • 魔都",
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
+      "type": 1,
+      "probe": "catalog-list-v1",
+      "samples": [
+        {
+          "status": "ok",
+          "count": 4,
+          "matches": [
+            "流浪地球之大夏战狼",
+            "流浪地球2",
+            "流浪地球(特别版)",
+            "流浪地球"
+          ],
+          "sample": [
+            "流浪地球之大夏战狼",
+            "流浪地球2",
+            "流浪地球(特别版)",
+            "流浪地球"
+          ],
+          "keyword": "流浪地球"
+        },
+        {
+          "status": "ok",
+          "count": 1,
+          "matches": [
+            "肖申克的救赎"
+          ],
+          "sample": [
+            "肖申克的救赎"
+          ],
+          "keyword": "肖申克"
+        }
+      ],
+      "status": "working"
+    },
+    {
+      "key": "zy360",
+      "name": "影视 • 360",
+      "api": "https://360zy.com/api.php/provide/vod/",
+      "type": 1,
+      "probe": "catalog-list-v1",
+      "samples": [
+        {
+          "status": "ok",
+          "count": 3,
+          "matches": [
+            "流浪地球2",
+            "流浪地球",
+            "流浪地球(特别版)"
+          ],
+          "sample": [
+            "流浪地球2",
+            "流浪地球",
+            "流浪地球(特别版)"
+          ],
+          "keyword": "流浪地球"
+        },
+        {
+          "status": "ok",
+          "count": 1,
+          "matches": [
+            "肖申克的救赎"
+          ],
+          "sample": [
+            "肖申克的救赎"
+          ],
+          "keyword": "肖申克"
+        }
+      ],
+      "status": "working"
+    },
+    {
+      "key": "zuidazy",
+      "name": "影视 • 最大",
+      "api": "https://api.zuidapi.com/api.php/provide/vod/",
+      "type": 1,
+      "probe": "catalog-list-v1",
+      "samples": [
+        {
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "12月11日 26-27赛季NBA常规赛 步行者VS奇才",
+            "12月11日 26-27赛季NBA常规赛 公牛VS魔术",
+            "12月11日 26-27赛季NBA常规赛 尼克斯VS黄蜂",
+            "12月11日 26-27赛季NBA常规赛 鹈鹕VS篮网",
+            "梦响年代"
+          ],
+          "keyword": "流浪地球"
+        },
+        {
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "12月11日 26-27赛季NBA常规赛 步行者VS奇才",
+            "12月11日 26-27赛季NBA常规赛 公牛VS魔术",
+            "12月11日 26-27赛季NBA常规赛 尼克斯VS黄蜂",
+            "12月11日 26-27赛季NBA常规赛 鹈鹕VS篮网",
+            "梦响年代"
+          ],
+          "keyword": "肖申克"
+        }
+      ],
+      "status": "ignores_keyword",
+      "disabled_reason": "ignores_keyword"
     }
   ],
   "version": 1,
   "profile": "tvbox",
-  "checked_at": "2026-12-10T22:43:03.180427+00:00"
+  "checked_at": "2026-12-11T15:05:45.943323+00:00"
 }
