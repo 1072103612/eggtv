@@ -1,6 +1,6 @@
 # 🥚 蛋壳影院 - 同步报告
 
-**同步时间**: 2026-12-11 15:05:47 UTC
+**同步时间**: 2026-12-12 09:33:52 UTC
 
 ---
 
@@ -51,7 +51,7 @@
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **保留站点**: 73 个 ✅
 - **移除站点**: 80 个 🗑️
-- **搜索接口检查**: {'working': 10, 'unsupported': 3, 'unavailable': 1, 'ignores_keyword': 2}
+- **搜索接口检查**: {'working': 10, 'unsupported': 3, 'ignores_keyword': 3}
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 天涯 — unsupported
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 索尼[直连] — unsupported
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 建安 — ignores_keyword
