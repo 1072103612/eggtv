@@ -2,8 +2,8 @@
   "summary": {
     "working": 9,
     "unsupported": 3,
-    "ignores_keyword": 3,
-    "unavailable": 1
+    "unavailable": 1,
+    "ignores_keyword": 3
   },
   "disabled_search": [
     {
@@ -152,35 +152,17 @@
       "probe": "catalog-list-v1",
       "samples": [
         {
-          "status": "ok",
-          "count": 4,
-          "matches": [
-            "流浪地球之大夏战狼",
-            "流浪地球2：再次冒险",
-            "流浪地球2",
-            "流浪地球"
-          ],
-          "sample": [
-            "流浪地球之大夏战狼",
-            "流浪地球2：再次冒险",
-            "流浪地球2",
-            "流浪地球"
-          ],
+          "status": "error",
+          "message": "failed to fetch http://ffzy.tv/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (22) The requested URL returned error: 403",
           "keyword": "流浪地球"
         },
         {
-          "status": "ok",
-          "count": 1,
-          "matches": [
-            "肖申克的救赎"
-          ],
-          "sample": [
-            "肖申克的救赎"
-          ],
+          "status": "error",
+          "message": "failed to fetch http://ffzy.tv/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (22) The requested URL returned error: 403",
           "keyword": "肖申克"
         }
       ],
-      "status": "working"
+      "status": "unavailable"
     },
     {
       "key": "索尼",
@@ -293,10 +275,10 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "非你莫属2026",
-            "开心锤锤",
+            "万古神帝",
             "大医本草堂",
             "第三调解室",
+            "地球之极侣行第十一季",
             "追捕"
           ],
           "keyword": "流浪地球"
@@ -306,10 +288,10 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "非你莫属2026",
-            "开心锤锤",
+            "万古神帝",
             "大医本草堂",
             "第三调解室",
+            "地球之极侣行第十一季",
             "追捕"
           ],
           "keyword": "肖申克"
@@ -487,11 +469,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "人气美食",
-            "新老娘舅",
-            "欢乐集结号",
-            "你好、我是受心上人所托来做恋爱药的魔女",
-            "转生成哥布林有问题吗？"
+            "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
+            "一拳倾心",
+            "现在就出发 第四季",
+            "日落时分说爱你2",
+            "欢乐集结号"
           ],
           "keyword": "流浪地球"
         },
@@ -500,11 +482,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "人气美食",
-            "新老娘舅",
-            "欢乐集结号",
-            "你好、我是受心上人所托来做恋爱药的魔女",
-            "转生成哥布林有问题吗？"
+            "乱世千金倪亚‧利斯顿转生为娇弱千金的弑神武人华丽无双录",
+            "一拳倾心",
+            "现在就出发 第四季",
+            "日落时分说爱你2",
+            "欢乐集结号"
           ],
           "keyword": "肖申克"
         }
@@ -573,12 +555,18 @@
           "keyword": "流浪地球"
         },
         {
-          "status": "error",
-          "message": "failed to fetch https://360zy.com/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
+          "status": "ok",
+          "count": 1,
+          "matches": [
+            "肖申克的救赎"
+          ],
+          "sample": [
+            "肖申克的救赎"
+          ],
           "keyword": "肖申克"
         }
       ],
-      "status": "unavailable"
+      "status": "working"
     },
     {
       "key": "zuidazy",
@@ -592,11 +580,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "吞噬星空",
-            "太阳永远照耀的地方第二季",
-            "女子奇袭队",
-            "12月13日 26-27赛季西甲第16轮 拉科鲁尼亚VS毕尔巴鄂竞技",
-            "独一无二的浪漫"
+            "加州阳光少女",
+            "古乐风华录",
+            "迷局之深山牢笼",
+            "云初令",
+            "此刻的生活"
           ],
           "keyword": "流浪地球"
         },
@@ -605,11 +593,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "吞噬星空",
-            "太阳永远照耀的地方第二季",
-            "女子奇袭队",
-            "12月13日 26-27赛季西甲第16轮 拉科鲁尼亚VS毕尔巴鄂竞技",
-            "独一无二的浪漫"
+            "加州阳光少女",
+            "古乐风华录",
+            "迷局之深山牢笼",
+            "云初令",
+            "此刻的生活"
           ],
           "keyword": "肖申克"
         }
@@ -620,5 +608,5 @@
   ],
   "version": 1,
   "profile": "tvbox",
-  "checked_at": "2026-12-14T14:04:03.740298+00:00"
+  "checked_at": "2026-12-15T13:55:58.896401+00:00"
 }
