@@ -1,9 +1,8 @@
 {
   "summary": {
-    "working": 8,
+    "working": 10,
     "unsupported": 3,
-    "unavailable": 3,
-    "ignores_keyword": 2
+    "ignores_keyword": 3
   },
   "disabled_search": [
     {
@@ -152,17 +151,35 @@
       "probe": "catalog-list-v1",
       "samples": [
         {
-          "status": "error",
-          "message": "failed to fetch http://ffzy.tv/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (22) The requested URL returned error: 403",
+          "status": "ok",
+          "count": 4,
+          "matches": [
+            "流浪地球之大夏战狼",
+            "流浪地球2：再次冒险",
+            "流浪地球2",
+            "流浪地球"
+          ],
+          "sample": [
+            "流浪地球之大夏战狼",
+            "流浪地球2：再次冒险",
+            "流浪地球2",
+            "流浪地球"
+          ],
           "keyword": "流浪地球"
         },
         {
-          "status": "error",
-          "message": "failed to fetch http://ffzy.tv/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (22) The requested URL returned error: 403",
+          "status": "ok",
+          "count": 1,
+          "matches": [
+            "肖申克的救赎"
+          ],
+          "sample": [
+            "肖申克的救赎"
+          ],
           "keyword": "肖申克"
         }
       ],
-      "status": "unavailable"
+      "status": "working"
     },
     {
       "key": "索尼",
@@ -277,9 +294,9 @@
           "sample": [
             "小明和外星阿绿的搞笑日常",
             "开心锤锤",
+            "大医本草堂",
             "第三调解室",
-            "追捕",
-            "大医本草堂"
+            "追捕"
           ],
           "keyword": "流浪地球"
         },
@@ -290,9 +307,9 @@
           "sample": [
             "小明和外星阿绿的搞笑日常",
             "开心锤锤",
+            "大医本草堂",
             "第三调解室",
-            "追捕",
-            "大医本草堂"
+            "追捕"
           ],
           "keyword": "肖申克"
         }
@@ -329,17 +346,31 @@
       "probe": "catalog-list-v1",
       "samples": [
         {
-          "status": "error",
-          "message": "failed to fetch https://api.apibdzy.com/api.php/provide/vod?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
+          "status": "ok",
+          "count": 2,
+          "matches": [
+            "流浪地球2",
+            "流浪地球"
+          ],
+          "sample": [
+            "流浪地球2",
+            "流浪地球"
+          ],
           "keyword": "流浪地球"
         },
         {
-          "status": "error",
-          "message": "failed to fetch https://api.apibdzy.com/api.php/provide/vod?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
+          "status": "ok",
+          "count": 1,
+          "matches": [
+            "肖申克的救赎"
+          ],
+          "sample": [
+            "肖申克的救赎"
+          ],
           "keyword": "肖申克"
         }
       ],
-      "status": "unavailable"
+      "status": "working"
     },
     {
       "key": "暴風",
@@ -455,11 +486,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "广州风云",
-            "心诉",
-            "百万秘宝攻防战：墨西哥",
-            "现在就出发 第四季",
-            "新聊斋"
+            "金牌调解",
+            "群英会2018",
+            "我是恋综王牌男嘉宾",
+            "偷藏一颗星星糖",
+            "京夜归稚"
           ],
           "keyword": "流浪地球"
         },
@@ -468,11 +499,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "广州风云",
-            "心诉",
-            "百万秘宝攻防战：墨西哥",
-            "现在就出发 第四季",
-            "新聊斋"
+            "金牌调解",
+            "群英会2018",
+            "我是恋综王牌男嘉宾",
+            "偷藏一颗星星糖",
+            "京夜归稚"
           ],
           "keyword": "肖申克"
         }
@@ -562,21 +593,37 @@
       "probe": "catalog-list-v1",
       "samples": [
         {
-          "status": "error",
-          "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (28) Operation timed out after 10000 milliseconds with 0 bytes received",
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "我会永远保护你",
+            "神之珠",
+            "笑有新生2026",
+            "转生了的大圣女，拼死隐瞒自己身为圣女",
+            "大富翁世界旅行4"
+          ],
           "keyword": "流浪地球"
         },
         {
-          "status": "error",
-          "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10001 milliseconds with 0 bytes received",
+          "status": "ok",
+          "count": 20,
+          "matches": [],
+          "sample": [
+            "我会永远保护你",
+            "神之珠",
+            "笑有新生2026",
+            "转生了的大圣女，拼死隐瞒自己身为圣女",
+            "大富翁世界旅行4"
+          ],
           "keyword": "肖申克"
         }
       ],
-      "status": "unavailable",
+      "status": "ignores_keyword",
       "disabled_reason": "ignores_keyword"
     }
   ],
   "version": 1,
   "profile": "tvbox",
-  "checked_at": "2026-12-19T12:06:52.737474+00:00"
+  "checked_at": "2026-12-19T17:04:08.461526+00:00"
 }
