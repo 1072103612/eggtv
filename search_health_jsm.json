@@ -2,7 +2,8 @@
   "summary": {
     "working": 10,
     "unsupported": 3,
-    "ignores_keyword": 3
+    "ignores_keyword": 2,
+    "unavailable": 1
   },
   "disabled_search": [
     {
@@ -330,11 +331,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "小明和外星阿绿的搞笑日常",
-            "爱情保卫战2026",
-            "开心锤锤",
             "罪爱",
-            "大医本草堂"
+            "大医本草堂",
+            "开心锤锤",
+            "第三调解室",
+            "小明和外星阿绿的搞笑日常"
           ],
           "keyword": "流浪地球"
         },
@@ -343,11 +344,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "小明和外星阿绿的搞笑日常",
-            "爱情保卫战2026",
-            "开心锤锤",
             "罪爱",
-            "大医本草堂"
+            "大医本草堂",
+            "开心锤锤",
+            "第三调解室",
+            "小明和外星阿绿的搞笑日常"
           ],
           "keyword": "肖申克"
         }
@@ -490,11 +491,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "萤火虫的出嫁",
-            "桃源暗鬼 ～日光・华严之泷篇～",
-            "某暗部的少女共栖",
-            "我家的弟弟们真是让您费心了",
-            "药屋少女的呢喃第三季"
+            "我的大小姐",
+            "偏爱之恋2",
+            "音乐缘计划3",
+            "请再好好活一次",
+            "名侦探学院 第十季"
           ],
           "keyword": "流浪地球"
         },
@@ -503,11 +504,11 @@
           "count": 20,
           "matches": [],
           "sample": [
-            "萤火虫的出嫁",
-            "桃源暗鬼 ～日光・华严之泷篇～",
-            "某暗部的少女共栖",
-            "我家的弟弟们真是让您费心了",
-            "药屋少女的呢喃第三季"
+            "我的大小姐",
+            "偏爱之恋2",
+            "音乐缘计划3",
+            "请再好好活一次",
+            "名侦探学院 第十季"
           ],
           "keyword": "肖申克"
         }
@@ -597,37 +598,21 @@
       "probe": "catalog-list-v1",
       "samples": [
         {
-          "status": "ok",
-          "count": 20,
-          "matches": [],
-          "sample": [
-            "某暗部的少女共栖",
-            "桃源暗鬼 ～日光?华严之泷篇～",
-            "萤火虫的出嫁",
-            "药屋少女的呢喃第三季",
-            "恶魔纹章"
-          ],
+          "status": "error",
+          "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
           "keyword": "流浪地球"
         },
         {
-          "status": "ok",
-          "count": 20,
-          "matches": [],
-          "sample": [
-            "某暗部的少女共栖",
-            "桃源暗鬼 ～日光?华严之泷篇～",
-            "萤火虫的出嫁",
-            "药屋少女的呢喃第三季",
-            "恶魔纹章"
-          ],
+          "status": "error",
+          "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
           "keyword": "肖申克"
         }
       ],
-      "status": "ignores_keyword",
+      "status": "unavailable",
       "disabled_reason": "ignores_keyword"
     }
   ],
   "version": 1,
   "profile": "jsm",
-  "checked_at": "2026-12-18T21:59:03.595062+00:00"
+  "checked_at": "2026-12-19T05:12:09.573433+00:00"
 }
