@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "measured_at": "2026-12-18T21:59:24.526527+00:00",
+  "measured_at": "2026-12-19T05:13:01.535876+00:00",
   "location": "GitHub 云端（仅供参考）",
   "profile_labels": {
     "jsm": "副配置",
@@ -8,98 +8,20 @@
   },
   "samples": 2,
   "timeout_seconds": 8,
-  "elapsed_seconds": 12.0,
+  "elapsed_seconds": 24.5,
   "network_note": "此次按直连模式测量。",
   "scope": "HTTP response and supporting-file download; actual playback is untested",
   "summary": {
     "targets": 52,
-    "normal": 51,
-    "intermittent": 0,
-    "failed": 1
+    "normal": 49,
+    "intermittent": 1,
+    "failed": 2
   },
   "recommended_config_urls": {
     "jsm": "https://1072103612.github.io/eggtv/jsm_backup.json",
     "tvbox": "https://1072103612.github.io/eggtv/tvbox_config.json"
   },
   "results": [
-    {
-      "group": "config",
-      "url": "https://1072103612.github.io/eggtv/tvbox_config.json",
-      "names": [
-        "主配置"
-      ],
-      "profiles": [
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/tvbox_config.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 11.043000000000001,
-          "time_total_ms": 11.337,
-          "download_bytes": 36733,
-          "connection_mode": "direct",
-          "download_kbps": 3164.1589761400724
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/tvbox_config.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.100000000000001,
-          "time_total_ms": 13.431000000000001,
-          "download_bytes": 36733,
-          "connection_mode": "direct",
-          "download_kbps": 2670.841360472042
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 12.1,
-      "median_total_ms": 12.4,
-      "median_download_kbps": 2917.5,
-      "status": "正常"
-    },
-    {
-      "group": "config",
-      "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/tvbox_config.json",
-      "names": [
-        "主配置"
-      ],
-      "profiles": [
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/tvbox_config.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 19.805,
-          "time_total_ms": 20.053,
-          "download_bytes": 36733,
-          "connection_mode": "direct",
-          "download_kbps": 1788.863028599212
-        },
-        {
-          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/tvbox_config.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 16.62,
-          "time_total_ms": 17.144,
-          "download_bytes": 36733,
-          "connection_mode": "direct",
-          "download_kbps": 2092.39794169972
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 18.2,
-      "median_total_ms": 18.6,
-      "median_download_kbps": 1940.6,
-      "status": "正常"
-    },
     {
       "group": "config",
       "url": "https://1072103612.github.io/eggtv/jsm_backup.json",
@@ -114,107 +36,68 @@
           "url": "https://1072103612.github.io/eggtv/jsm_backup.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 23.345000000000002,
-          "time_total_ms": 24.014,
+          "time_starttransfer_ms": 27.68,
+          "time_total_ms": 30.432000000000002,
           "download_bytes": 34749,
           "connection_mode": "direct",
-          "download_kbps": 1413.1161119555259
+          "download_kbps": 1115.0949760942428
         },
         {
           "url": "https://1072103612.github.io/eggtv/jsm_backup.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 14.302,
-          "time_total_ms": 15.32,
+          "time_starttransfer_ms": 22.28,
+          "time_total_ms": 25.003,
           "download_bytes": 34749,
           "connection_mode": "direct",
-          "download_kbps": 2215.050281494778
+          "download_kbps": 1357.2199461064672
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 18.8,
-      "median_total_ms": 19.7,
-      "median_download_kbps": 1814.1,
+      "median_response_ms": 25.0,
+      "median_total_ms": 27.7,
+      "median_download_kbps": 1236.2,
       "status": "正常"
     },
     {
       "group": "config",
-      "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/jsm_backup.json",
+      "url": "https://1072103612.github.io/eggtv/tvbox_config.json",
       "names": [
-        "副配置"
+        "主配置"
       ],
       "profiles": [
-        "jsm"
+        "tvbox"
       ],
       "attempts": [
         {
-          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/jsm_backup.json",
+          "url": "https://1072103612.github.io/eggtv/tvbox_config.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 26.208,
-          "time_total_ms": 27.485,
-          "download_bytes": 34749,
+          "time_starttransfer_ms": 24.729999999999997,
+          "time_total_ms": 26.881,
+          "download_bytes": 36733,
           "connection_mode": "direct",
-          "download_kbps": 1234.657824722576
+          "download_kbps": 1334.4767796026933
         },
         {
-          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/jsm_backup.json",
+          "url": "https://1072103612.github.io/eggtv/tvbox_config.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 20.905,
-          "time_total_ms": 21.273,
-          "download_bytes": 34749,
+          "time_starttransfer_ms": 25.598,
+          "time_total_ms": 28.316000000000003,
+          "download_bytes": 36733,
           "connection_mode": "direct",
-          "download_kbps": 1595.1943925398393
+          "download_kbps": 1266.8480827977114
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 23.6,
-      "median_total_ms": 24.4,
-      "median_download_kbps": 1414.9,
-      "status": "正常"
-    },
-    {
-      "group": "config",
-      "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/jsm_backup.json",
-      "names": [
-        "副配置"
-      ],
-      "profiles": [
-        "jsm"
-      ],
-      "attempts": [
-        {
-          "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/jsm_backup.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 80.61699999999999,
-          "time_total_ms": 80.871,
-          "download_bytes": 34749,
-          "connection_mode": "direct",
-          "download_kbps": 419.61358598879696
-        },
-        {
-          "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/jsm_backup.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.204,
-          "time_total_ms": 13.913,
-          "download_bytes": 34749,
-          "connection_mode": "direct",
-          "download_kbps": 2439.054863257385
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 46.9,
-      "median_total_ms": 47.4,
-      "median_download_kbps": 1429.3,
+      "median_response_ms": 25.2,
+      "median_total_ms": 27.6,
+      "median_download_kbps": 1300.7,
       "status": "正常"
     },
     {
@@ -231,29 +114,146 @@
           "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/tvbox_config.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 84.606,
-          "time_total_ms": 85.16,
+          "time_starttransfer_ms": 102.063,
+          "time_total_ms": 104.976,
           "download_bytes": 36733,
           "connection_mode": "direct",
-          "download_kbps": 421.23145035814935
+          "download_kbps": 341.7168715944597
         },
         {
           "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/tvbox_config.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 10.759,
-          "time_total_ms": 11.297,
+          "time_starttransfer_ms": 29.503999999999998,
+          "time_total_ms": 33.327000000000005,
           "download_bytes": 36733,
           "connection_mode": "direct",
-          "download_kbps": 3175.3625132778616
+          "download_kbps": 1076.3666190326162
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 47.7,
-      "median_total_ms": 48.2,
-      "median_download_kbps": 1798.3,
+      "median_response_ms": 65.8,
+      "median_total_ms": 69.2,
+      "median_download_kbps": 709.0,
+      "status": "正常"
+    },
+    {
+      "group": "config",
+      "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/jsm_backup.json",
+      "names": [
+        "副配置"
+      ],
+      "profiles": [
+        "jsm"
+      ],
+      "attempts": [
+        {
+          "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/jsm_backup.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 117.756,
+          "time_total_ms": 119.577,
+          "download_bytes": 34749,
+          "connection_mode": "direct",
+          "download_kbps": 283.7884401891668
+        },
+        {
+          "url": "https://raw.githubusercontent.com/1072103612/eggtv/main/jsm_backup.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 28.035,
+          "time_total_ms": 30.851,
+          "download_bytes": 34749,
+          "connection_mode": "direct",
+          "download_kbps": 1099.9504169232764
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 72.9,
+      "median_total_ms": 75.2,
+      "median_download_kbps": 691.9,
+      "status": "正常"
+    },
+    {
+      "group": "config",
+      "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/tvbox_config.json",
+      "names": [
+        "主配置"
+      ],
+      "profiles": [
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/tvbox_config.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 352.448,
+          "time_total_ms": 357.781,
+          "download_bytes": 36733,
+          "connection_mode": "direct",
+          "download_kbps": 100.26264757631064
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/tvbox_config.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 120.944,
+          "time_total_ms": 122.33800000000001,
+          "download_bytes": 36733,
+          "connection_mode": "direct",
+          "download_kbps": 293.22099684889406
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 236.7,
+      "median_total_ms": 240.1,
+      "median_download_kbps": 196.7,
+      "status": "正常"
+    },
+    {
+      "group": "config",
+      "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/jsm_backup.json",
+      "names": [
+        "副配置"
+      ],
+      "profiles": [
+        "jsm"
+      ],
+      "attempts": [
+        {
+          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/jsm_backup.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 774.458,
+          "time_total_ms": 779.07,
+          "download_bytes": 34749,
+          "connection_mode": "direct",
+          "download_kbps": 43.55779366744965
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/gh/1072103612/eggtv@main/jsm_backup.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 127.694,
+          "time_total_ms": 128.643,
+          "download_bytes": 34749,
+          "connection_mode": "direct",
+          "download_kbps": 263.7887044961638
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 451.1,
+      "median_total_ms": 453.9,
+      "median_download_kbps": 153.7,
       "status": "正常"
     },
     {
@@ -272,29 +272,29 @@
           "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 16.669,
-          "time_total_ms": 17.593,
+          "time_starttransfer_ms": 21.43,
+          "time_total_ms": 24.031,
           "download_bytes": 41694,
           "connection_mode": "direct",
-          "download_kbps": 2314.3748578980276
+          "download_kbps": 1694.3446745869917
         },
         {
           "url": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 34.034,
-          "time_total_ms": 35.111000000000004,
+          "time_starttransfer_ms": 21.307,
+          "time_total_ms": 24.737,
           "download_bytes": 41694,
           "connection_mode": "direct",
-          "download_kbps": 1159.6592770072057
+          "download_kbps": 1645.987665238307
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 25.4,
-      "median_total_ms": 26.4,
-      "median_download_kbps": 1737.0,
+      "median_response_ms": 21.4,
+      "median_total_ms": 24.4,
+      "median_download_kbps": 1670.2,
       "status": "正常"
     },
     {
@@ -344,189 +344,29 @@
           "url": "https://1072103612.github.io/eggtv/jar/mirror-443ed322062ff4945c34de48a5b16c35.jar",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 25.948,
-          "time_total_ms": 38.983,
+          "time_starttransfer_ms": 26.002000000000002,
+          "time_total_ms": 47.815999999999995,
           "download_bytes": 1777940,
           "connection_mode": "direct",
-          "download_kbps": 44539.146070081835
+          "download_kbps": 36311.47589196085
         },
         {
           "url": "https://1072103612.github.io/eggtv/jar/mirror-443ed322062ff4945c34de48a5b16c35.jar",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 25.714000000000002,
-          "time_total_ms": 37.181,
+          "time_starttransfer_ms": 22.666,
+          "time_total_ms": 46.181,
           "download_bytes": 1777940,
           "connection_mode": "direct",
-          "download_kbps": 46697.76313843092
+          "download_kbps": 37597.05357722873
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 25.8,
-      "median_total_ms": 38.1,
-      "median_download_kbps": 45618.5,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://api.wujinapi.com/api.php/provide/vod/?ac=list",
-      "names": [
-        "影视 • 无尽"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://api.wujinapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 55.695,
-          "time_total_ms": 55.802,
-          "download_bytes": 6833,
-          "connection_mode": "direct",
-          "download_kbps": 119.58086739722592
-        },
-        {
-          "url": "https://api.wujinapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 59.05,
-          "time_total_ms": 59.145,
-          "download_bytes": 6833,
-          "connection_mode": "direct",
-          "download_kbps": 112.82190485248118
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 57.4,
-      "median_total_ms": 57.5,
-      "median_download_kbps": 116.2,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
-      "names": [
-        "影视 • 最大"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 69.89,
-          "time_total_ms": 69.998,
-          "download_bytes": 6661,
-          "connection_mode": "direct",
-          "download_kbps": 92.92955245149861
-        },
-        {
-          "url": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 56.303,
-          "time_total_ms": 56.440999999999995,
-          "download_bytes": 6661,
-          "connection_mode": "direct",
-          "download_kbps": 115.25101987030705
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 63.1,
-      "median_total_ms": 63.2,
-      "median_download_kbps": 104.1,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
-      "names": [
-        "影视 • 率率[直连]"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 103.7,
-          "time_total_ms": 103.78999999999999,
-          "download_bytes": 6755,
-          "connection_mode": "direct",
-          "download_kbps": 63.55795054918586
-        },
-        {
-          "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 48.527,
-          "time_total_ms": 48.614,
-          "download_bytes": 6755,
-          "connection_mode": "direct",
-          "download_kbps": 135.69506083638458
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 76.1,
-      "median_total_ms": 76.2,
-      "median_download_kbps": 99.6,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://suoniapi.com/api.php/provide/vod/at/xml/?ac=list",
-      "names": [
-        "影视 • 索尼[直连]"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://suoniapi.com/api.php/provide/vod/at/xml/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 58.172000000000004,
-          "time_total_ms": 58.406,
-          "download_bytes": 5759,
-          "connection_mode": "direct",
-          "download_kbps": 96.29187818888471
-        },
-        {
-          "url": "https://suoniapi.com/api.php/provide/vod/at/xml/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 103.515,
-          "time_total_ms": 103.615,
-          "download_bytes": 5759,
-          "connection_mode": "direct",
-          "download_kbps": 54.278081720793324
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 80.8,
-      "median_total_ms": 81.0,
-      "median_download_kbps": 75.3,
+      "median_response_ms": 24.3,
+      "median_total_ms": 47.0,
+      "median_download_kbps": 36954.3,
       "status": "正常"
     },
     {
@@ -544,29 +384,268 @@
           "url": "https://jszyapi.com/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 109.25,
-          "time_total_ms": 109.348,
-          "download_bytes": 6823,
+          "time_starttransfer_ms": 135.351,
+          "time_total_ms": 135.55,
+          "download_bytes": 7001,
           "connection_mode": "direct",
-          "download_kbps": 60.93468501938764
+          "download_kbps": 50.438318424935446
         },
         {
           "url": "https://jszyapi.com/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 92.106,
-          "time_total_ms": 92.42599999999999,
-          "download_bytes": 6823,
+          "time_starttransfer_ms": 46.451,
+          "time_total_ms": 46.667,
+          "download_bytes": 7001,
           "connection_mode": "direct",
-          "download_kbps": 72.09103431393764
+          "download_kbps": 146.5042548803223
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 100.7,
-      "median_total_ms": 100.9,
-      "median_download_kbps": 66.5,
+      "median_response_ms": 90.9,
+      "median_total_ms": 91.1,
+      "median_download_kbps": 98.5,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
+      "names": [
+        "影视 • 尤酷[直连]"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 183.309,
+          "time_total_ms": 183.679,
+          "download_bytes": 6122,
+          "connection_mode": "direct",
+          "download_kbps": 32.54871610254847
+        },
+        {
+          "url": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 169.882,
+          "time_total_ms": 170.137,
+          "download_bytes": 6122,
+          "connection_mode": "direct",
+          "download_kbps": 35.13942073152812
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 176.6,
+      "median_total_ms": 176.9,
+      "median_download_kbps": 33.8,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://suoniapi.com/api.php/provide/vod/at/xml/?ac=list",
+      "names": [
+        "影视 • 索尼[直连]"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://suoniapi.com/api.php/provide/vod/at/xml/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 229.55700000000002,
+          "time_total_ms": 229.671,
+          "download_bytes": 5809,
+          "connection_mode": "direct",
+          "download_kbps": 24.699903612123432
+        },
+        {
+          "url": "https://suoniapi.com/api.php/provide/vod/at/xml/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 135.31,
+          "time_total_ms": 135.48,
+          "download_bytes": 5809,
+          "connection_mode": "direct",
+          "download_kbps": 41.87224359684087
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 182.4,
+      "median_total_ms": 182.6,
+      "median_download_kbps": 33.3,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
+      "names": [
+        "百度"
+      ],
+      "profiles": [
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 185.861,
+          "time_total_ms": 185.974,
+          "download_bytes": 6258,
+          "connection_mode": "direct",
+          "download_kbps": 32.86119632314195
+        },
+        {
+          "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 211.46699999999998,
+          "time_total_ms": 211.611,
+          "download_bytes": 6258,
+          "connection_mode": "direct",
+          "download_kbps": 28.880011554219774
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 198.7,
+      "median_total_ms": 198.8,
+      "median_download_kbps": 30.9,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://api.wujinapi.com/api.php/provide/vod/?ac=list",
+      "names": [
+        "影视 • 无尽"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://api.wujinapi.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 305.49399999999997,
+          "time_total_ms": 305.62,
+          "download_bytes": 6773,
+          "connection_mode": "direct",
+          "download_kbps": 21.642097416726653
+        },
+        {
+          "url": "https://api.wujinapi.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 92.264,
+          "time_total_ms": 92.418,
+          "download_bytes": 6773,
+          "connection_mode": "direct",
+          "download_kbps": 71.56893475838041
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 198.9,
+      "median_total_ms": 199.0,
+      "median_download_kbps": 46.6,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+      "names": [
+        "影视 • 率率[直连]"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 336.119,
+          "time_total_ms": 336.23900000000003,
+          "download_bytes": 6940,
+          "connection_mode": "direct",
+          "download_kbps": 20.15632853416766
+        },
+        {
+          "url": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 71.226,
+          "time_total_ms": 71.419,
+          "download_bytes": 6940,
+          "connection_mode": "direct",
+          "download_kbps": 94.89552850081911
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 203.7,
+      "median_total_ms": 203.8,
+      "median_download_kbps": 57.5,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "http://tyyszy.com/api.php/provide/vod?ac=list",
+      "names": [
+        "影视 • 天涯"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "http://tyyszy.com/api.php/provide/vod?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 186.097,
+          "time_total_ms": 186.208,
+          "download_bytes": 5800,
+          "connection_mode": "direct",
+          "download_kbps": 30.41793317150713
+        },
+        {
+          "url": "http://tyyszy.com/api.php/provide/vod?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 267.86199999999997,
+          "time_total_ms": 267.991,
+          "download_bytes": 5800,
+          "connection_mode": "direct",
+          "download_kbps": 21.13527133373882
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 227.0,
+      "median_total_ms": 227.1,
+      "median_download_kbps": 25.8,
       "status": "正常"
     },
     {
@@ -585,108 +664,29 @@
           "url": "http://caiji.dyttzyapi.com/api.php/provide/vod?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 135.742,
-          "time_total_ms": 135.792,
-          "download_bytes": 6158,
+          "time_starttransfer_ms": 282.295,
+          "time_total_ms": 282.659,
+          "download_bytes": 6198,
           "connection_mode": "direct",
-          "download_kbps": 44.28590693855308
+          "download_kbps": 21.413556175462308
         },
         {
           "url": "http://caiji.dyttzyapi.com/api.php/provide/vod?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 136.42499999999998,
-          "time_total_ms": 136.69799999999998,
-          "download_bytes": 6158,
+          "time_starttransfer_ms": 222.202,
+          "time_total_ms": 222.554,
+          "download_bytes": 6198,
           "connection_mode": "direct",
-          "download_kbps": 43.99239107375383
+          "download_kbps": 27.196700014378532
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 136.1,
-      "median_total_ms": 136.2,
-      "median_download_kbps": 44.1,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "http://tyyszy.com/api.php/provide/vod?ac=list",
-      "names": [
-        "影视 • 天涯"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "http://tyyszy.com/api.php/provide/vod?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 201.024,
-          "time_total_ms": 201.12099999999998,
-          "download_bytes": 5800,
-          "connection_mode": "direct",
-          "download_kbps": 28.162461901044647
-        },
-        {
-          "url": "http://tyyszy.com/api.php/provide/vod?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 163.279,
-          "time_total_ms": 163.34799999999998,
-          "download_bytes": 5800,
-          "connection_mode": "direct",
-          "download_kbps": 34.67482001616182
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 182.2,
-      "median_total_ms": 182.2,
-      "median_download_kbps": 31.4,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
-      "names": [
-        "百度"
-      ],
-      "profiles": [
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 171.491,
-          "time_total_ms": 171.747,
-          "download_bytes": 6387,
-          "connection_mode": "direct",
-          "download_kbps": 36.316818852731046
-        },
-        {
-          "url": "https://api.apibdzy.com/api.php/provide/vod?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 243.916,
-          "time_total_ms": 244.03,
-          "download_bytes": 6387,
-          "connection_mode": "direct",
-          "download_kbps": 25.55958155759538
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 207.7,
-      "median_total_ms": 207.9,
-      "median_download_kbps": 30.9,
+      "median_response_ms": 252.2,
+      "median_total_ms": 252.6,
+      "median_download_kbps": 24.3,
       "status": "正常"
     },
     {
@@ -704,189 +704,29 @@
           "url": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 484.409,
-          "time_total_ms": 484.553,
-          "download_bytes": 13532,
+          "time_starttransfer_ms": 569.187,
+          "time_total_ms": 569.856,
+          "download_bytes": 14445,
           "connection_mode": "direct",
-          "download_kbps": 27.272235957676457
+          "download_kbps": 24.75440341507328
         },
         {
           "url": "https://bfzyapi.com/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 34.29,
-          "time_total_ms": 34.399,
-          "download_bytes": 13532,
+          "time_starttransfer_ms": 59.748999999999995,
+          "time_total_ms": 60.413000000000004,
+          "download_bytes": 14445,
           "connection_mode": "direct",
-          "download_kbps": 384.1636021395971
+          "download_kbps": 233.50016242365052
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 259.3,
-      "median_total_ms": 259.5,
-      "median_download_kbps": 205.7,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://360zy.com/api.php/provide/vod/?ac=list",
-      "names": [
-        "影视 • 360"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://360zy.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 483.485,
-          "time_total_ms": 483.597,
-          "download_bytes": 7017,
-          "connection_mode": "direct",
-          "download_kbps": 14.169937080875192
-        },
-        {
-          "url": "https://360zy.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 336.053,
-          "time_total_ms": 336.149,
-          "download_bytes": 7017,
-          "connection_mode": "direct",
-          "download_kbps": 20.38542153182071
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 409.8,
-      "median_total_ms": 409.9,
-      "median_download_kbps": 17.3,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
-      "names": [
-        "影视 • 尤酷[直连]"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 420.979,
-          "time_total_ms": 421.238,
-          "download_bytes": 6164,
-          "connection_mode": "direct",
-          "download_kbps": 14.290095504204274
-        },
-        {
-          "url": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 432.247,
-          "time_total_ms": 432.368,
-          "download_bytes": 6164,
-          "connection_mode": "direct",
-          "download_kbps": 13.922240429448989
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 426.6,
-      "median_total_ms": 426.8,
-      "median_download_kbps": 14.1,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list",
-      "names": [
-        "影视 • 建安"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 435.38500000000005,
-          "time_total_ms": 437.561,
-          "download_bytes": 5339,
-          "connection_mode": "direct",
-          "download_kbps": 11.915749318380753
-        },
-        {
-          "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 428.603,
-          "time_total_ms": 430.559,
-          "download_bytes": 5339,
-          "connection_mode": "direct",
-          "download_kbps": 12.109530139887912
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 432.0,
-      "median_total_ms": 434.1,
-      "median_download_kbps": 12.0,
-      "status": "正常"
-    },
-    {
-      "group": "catalog",
-      "url": "https://caiji.moduapi.cc/api.php/provide/vod/?ac=list",
-      "names": [
-        "影视 • 魔都"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://caiji.moduapi.cc/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 546.37,
-          "time_total_ms": 546.517,
-          "download_bytes": 6531,
-          "connection_mode": "direct",
-          "download_kbps": 11.670139606819184
-        },
-        {
-          "url": "https://caiji.moduapi.cc/api.php/provide/vod/?ac=list",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 381.84499999999997,
-          "time_total_ms": 381.96200000000005,
-          "download_bytes": 6531,
-          "connection_mode": "direct",
-          "download_kbps": 16.69781205329326
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 464.1,
-      "median_total_ms": 464.2,
-      "median_download_kbps": 14.2,
+      "median_response_ms": 314.5,
+      "median_total_ms": 315.1,
+      "median_download_kbps": 129.1,
       "status": "正常"
     },
     {
@@ -904,29 +744,149 @@
           "url": "http://ffzy.tv/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 579.606,
-          "time_total_ms": 579.717,
-          "download_bytes": 6138,
+          "time_starttransfer_ms": 221.92700000000002,
+          "time_total_ms": 222.328,
+          "download_bytes": 6121,
           "connection_mode": "direct",
-          "download_kbps": 10.339770310341079
+          "download_kbps": 26.88612798432946
         },
         {
           "url": "http://ffzy.tv/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 600.976,
-          "time_total_ms": 601.0609999999999,
-          "download_bytes": 6138,
+          "time_starttransfer_ms": 474.253,
+          "time_total_ms": 474.587,
+          "download_bytes": 6121,
           "connection_mode": "direct",
-          "download_kbps": 9.972599494893197
+          "download_kbps": 12.59524399635894
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 590.3,
-      "median_total_ms": 590.4,
-      "median_download_kbps": 10.2,
+      "median_response_ms": 348.1,
+      "median_total_ms": 348.5,
+      "median_download_kbps": 19.7,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list",
+      "names": [
+        "影视 • 建安"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 431.869,
+          "time_total_ms": 435.516,
+          "download_bytes": 5317,
+          "connection_mode": "direct",
+          "download_kbps": 11.922369815345474
+        },
+        {
+          "url": "http://154.219.117.232:9981/jacloudapi.php/provide/vod?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 448.149,
+          "time_total_ms": 450.494,
+          "download_bytes": 5317,
+          "connection_mode": "direct",
+          "download_kbps": 11.525975512437457
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 440.0,
+      "median_total_ms": 443.0,
+      "median_download_kbps": 11.7,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://caiji.moduapi.cc/api.php/provide/vod/?ac=list",
+      "names": [
+        "影视 • 魔都"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://caiji.moduapi.cc/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 579.634,
+          "time_total_ms": 579.7909999999999,
+          "download_bytes": 6567,
+          "connection_mode": "direct",
+          "download_kbps": 11.061030504957822
+        },
+        {
+          "url": "https://caiji.moduapi.cc/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 371.842,
+          "time_total_ms": 371.985,
+          "download_bytes": 6567,
+          "connection_mode": "direct",
+          "download_kbps": 17.240173494898986
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 475.7,
+      "median_total_ms": 475.9,
+      "median_download_kbps": 14.2,
+      "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://360zy.com/api.php/provide/vod/?ac=list",
+      "names": [
+        "影视 • 360"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://360zy.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 535.832,
+          "time_total_ms": 535.9540000000001,
+          "download_bytes": 7434,
+          "connection_mode": "direct",
+          "download_kbps": 13.54550133966721
+        },
+        {
+          "url": "https://360zy.com/api.php/provide/vod/?ac=list",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 578.139,
+          "time_total_ms": 578.255,
+          "download_bytes": 7434,
+          "connection_mode": "direct",
+          "download_kbps": 12.554609341899337
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 557.0,
+      "median_total_ms": 557.1,
+      "median_download_kbps": 13.1,
       "status": "正常"
     },
     {
@@ -944,29 +904,29 @@
           "url": "https://cj.lziapi.com/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 733.178,
-          "time_total_ms": 761.942,
-          "download_bytes": 13225,
+          "time_starttransfer_ms": 935.1969999999999,
+          "time_total_ms": 990.437,
+          "download_bytes": 14493,
           "connection_mode": "direct",
-          "download_kbps": 16.9501603304451
+          "download_kbps": 14.289975346740883
         },
         {
           "url": "https://cj.lziapi.com/api.php/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 682.55,
-          "time_total_ms": 712.1030000000001,
-          "download_bytes": 13225,
+          "time_starttransfer_ms": 1024.2340000000002,
+          "time_total_ms": 1072.424,
+          "download_bytes": 14493,
           "connection_mode": "direct",
-          "download_kbps": 18.136476131261908
+          "download_kbps": 13.1975042637054
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 707.9,
-      "median_total_ms": 737.0,
-      "median_download_kbps": 17.5,
+      "median_response_ms": 979.7,
+      "median_total_ms": 1031.4,
+      "median_download_kbps": 13.7,
       "status": "正常"
     },
     {
@@ -984,30 +944,60 @@
           "url": "https://api.juliang.live/api/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 910.413,
-          "time_total_ms": 1088.7839999999999,
-          "download_bytes": 31127,
+          "time_starttransfer_ms": 1266.615,
+          "time_total_ms": 1457.971,
+          "download_bytes": 35721,
           "connection_mode": "direct",
-          "download_kbps": 27.918724868752665
+          "download_kbps": 23.926257149490628
         },
         {
           "url": "https://api.juliang.live/api/provide/vod/?ac=list",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 637.731,
-          "time_total_ms": 911.938,
-          "download_bytes": 31127,
+          "time_starttransfer_ms": 1478.61,
+          "time_total_ms": 1695.711,
+          "download_bytes": 35721,
           "connection_mode": "direct",
-          "download_kbps": 33.332815320230104
+          "download_kbps": 20.571777303148945
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 774.1,
-      "median_total_ms": 1000.4,
-      "median_download_kbps": 30.6,
+      "median_response_ms": 1372.6,
+      "median_total_ms": 1576.8,
+      "median_download_kbps": 22.2,
       "status": "正常"
+    },
+    {
+      "group": "catalog",
+      "url": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+      "names": [
+        "影视 • 最大"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+          "reachable": false,
+          "error": "direct: curl: (28) Operation timed out after 8002 milliseconds with 0 bytes received"
+        },
+        {
+          "url": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+          "reachable": false,
+          "error": "direct: curl: (28) Operation timed out after 8002 milliseconds with 0 bytes received"
+        }
+      ],
+      "successful_samples": 0,
+      "total_samples": 2,
+      "success_rate": 0.0,
+      "median_response_ms": null,
+      "median_total_ms": null,
+      "median_download_kbps": null,
+      "status": "无法读取"
     },
     {
       "group": "entry",
@@ -1024,69 +1014,29 @@
           "url": "https://xunlei8.me",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 303.772,
-          "time_total_ms": 304.12,
+          "time_starttransfer_ms": 549.261,
+          "time_total_ms": 549.629,
           "download_bytes": 29049,
           "connection_mode": "direct",
-          "download_kbps": 93.27950829442325
+          "download_kbps": 51.61329562759607
         },
         {
           "url": "https://xunlei8.me",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 286.066,
-          "time_total_ms": 287.12399999999997,
+          "time_starttransfer_ms": 461.78200000000004,
+          "time_total_ms": 462.25699999999995,
           "download_bytes": 29049,
           "connection_mode": "direct",
-          "download_kbps": 98.80108964245413
+          "download_kbps": 61.368814452782765
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 294.9,
-      "median_total_ms": 295.6,
-      "median_download_kbps": 96.0,
-      "status": "正常"
-    },
-    {
-      "group": "entry",
-      "url": "https://vip.wwgz.cn:5200",
-      "names": [
-        "旺旺 • 影视"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://vip.wwgz.cn:5200",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 979.754,
-          "time_total_ms": 979.853,
-          "download_bytes": 435,
-          "connection_mode": "direct",
-          "download_kbps": 0.43353920179863714
-        },
-        {
-          "url": "https://vip.wwgz.cn:5200",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 710.6700000000001,
-          "time_total_ms": 710.761,
-          "download_bytes": 435,
-          "connection_mode": "direct",
-          "download_kbps": 0.5976758537680036
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 845.2,
-      "median_total_ms": 845.3,
-      "median_download_kbps": 0.5,
+      "median_response_ms": 505.5,
+      "median_total_ms": 505.9,
+      "median_download_kbps": 56.5,
       "status": "正常"
     },
     {
@@ -1104,69 +1054,29 @@
           "url": "https://www.xb6v.com",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 1028.742,
-          "time_total_ms": 1553.4099999999999,
+          "time_starttransfer_ms": 940.637,
+          "time_total_ms": 1453.1940000000002,
           "download_bytes": 52134,
           "connection_mode": "direct",
-          "download_kbps": 32.77441845681437
+          "download_kbps": 35.03462674288498
         },
         {
           "url": "https://www.xb6v.com",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 982.556,
-          "time_total_ms": 1502.589,
+          "time_starttransfer_ms": 878.09,
+          "time_total_ms": 1385.6589999999999,
           "download_bytes": 52134,
           "connection_mode": "direct",
-          "download_kbps": 33.88292432261916
+          "download_kbps": 36.74216338579694
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 1005.6,
-      "median_total_ms": 1528.0,
-      "median_download_kbps": 33.3,
-      "status": "正常"
-    },
-    {
-      "group": "entry",
-      "url": "https://m.jiabaide.cn",
-      "names": [
-        "金牌 • 影视"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://m.jiabaide.cn",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 4047.46,
-          "time_total_ms": 5347.1140000000005,
-          "download_bytes": 872456,
-          "connection_mode": "direct",
-          "download_kbps": 159.33975084503527
-        },
-        {
-          "url": "https://m.jiabaide.cn",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 1939.0,
-          "time_total_ms": 3176.876,
-          "download_bytes": 872518,
-          "connection_mode": "direct",
-          "download_kbps": 268.2095112856152
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 2993.2,
-      "median_total_ms": 4262.0,
-      "median_download_kbps": 213.8,
+      "median_response_ms": 909.4,
+      "median_total_ms": 1419.4,
+      "median_download_kbps": 35.9,
       "status": "正常"
     },
     {
@@ -1184,29 +1094,69 @@
           "url": "https://www.sunnafh.com",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 5461.081,
-          "time_total_ms": 6769.6990000000005,
-          "download_bytes": 872500,
+          "time_starttransfer_ms": 4185.1669999999995,
+          "time_total_ms": 5756.3279999999995,
+          "download_bytes": 877496,
           "connection_mode": "direct",
-          "download_kbps": 125.86243217756062
+          "download_kbps": 148.86741817005563
         },
         {
           "url": "https://www.sunnafh.com",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 3210.286,
-          "time_total_ms": 4510.42,
-          "download_bytes": 872215,
+          "time_starttransfer_ms": 2217.4809999999998,
+          "time_total_ms": 3548.385,
+          "download_bytes": 877582,
           "connection_mode": "direct",
-          "download_kbps": 188.8454868809335
+          "download_kbps": 241.52217751878672
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 4335.7,
-      "median_total_ms": 5640.1,
-      "median_download_kbps": 157.4,
+      "median_response_ms": 3201.3,
+      "median_total_ms": 4652.4,
+      "median_download_kbps": 195.2,
+      "status": "正常"
+    },
+    {
+      "group": "entry",
+      "url": "https://m.jiabaide.cn",
+      "names": [
+        "金牌 • 影视"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://m.jiabaide.cn",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 4688.938,
+          "time_total_ms": 5836.942,
+          "download_bytes": 877539,
+          "connection_mode": "direct",
+          "download_kbps": 146.81860461993628
+        },
+        {
+          "url": "https://m.jiabaide.cn",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 2817.033,
+          "time_total_ms": 3969.74,
+          "download_bytes": 877666,
+          "connection_mode": "direct",
+          "download_kbps": 215.90726423518922
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 3753.0,
+      "median_total_ms": 4903.3,
+      "median_download_kbps": 181.4,
       "status": "正常"
     },
     {
@@ -1224,75 +1174,36 @@
           "url": "https://m.sizhengxt.com",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 5701.805,
-          "time_total_ms": 6996.923,
-          "download_bytes": 872545,
+          "time_starttransfer_ms": 3971.3250000000003,
+          "time_total_ms": 5117.57,
+          "download_bytes": 877700,
           "connection_mode": "direct",
-          "download_kbps": 121.78134968221032
+          "download_kbps": 167.48748063045548
         },
         {
           "url": "https://m.sizhengxt.com",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 3447.3720000000003,
-          "time_total_ms": 4725.625,
-          "download_bytes": 872642,
+          "time_starttransfer_ms": 4079.339,
+          "time_total_ms": 5002.753000000001,
+          "download_bytes": 877728,
           "connection_mode": "direct",
-          "download_kbps": 180.33370255257242
+          "download_kbps": 171.33691189630989
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 4574.6,
-      "median_total_ms": 5861.3,
-      "median_download_kbps": 151.1,
+      "median_response_ms": 4025.3,
+      "median_total_ms": 5060.2,
+      "median_download_kbps": 169.4,
       "status": "正常"
     },
     {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/7877af94f94a255f739539442f6e2e3621a7fc94c62aa27adb07e3b8e8932aed/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
+      "group": "entry",
+      "url": "https://vip.wwgz.cn:5200",
       "names": [
-        "新闪雷（兼容性待确认）"
-      ],
-      "profiles": [
-        "jsm"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/7877af94f94a255f739539442f6e2e3621a7fc94c62aa27adb07e3b8e8932aed/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.807,
-          "time_total_ms": 13.852,
-          "download_bytes": 1087,
-          "connection_mode": "direct",
-          "download_kbps": 76.63322534652036
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/7877af94f94a255f739539442f6e2e3621a7fc94c62aa27adb07e3b8e8932aed/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 11.028,
-          "time_total_ms": 11.086,
-          "download_bytes": 1087,
-          "connection_mode": "direct",
-          "download_kbps": 95.75351231282698
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 12.4,
-      "median_total_ms": 12.5,
-      "median_download_kbps": 86.2,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34/Ncat.py",
-      "names": [
-        "网飞猫"
+        "旺旺 • 影视"
       ],
       "profiles": [
         "jsm",
@@ -1300,32 +1211,67 @@
       ],
       "attempts": [
         {
-          "url": "https://1072103612.github.io/eggtv/deps/106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34/Ncat.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 14.58,
-          "time_total_ms": 14.664,
-          "download_bytes": 12689,
-          "connection_mode": "direct",
-          "download_kbps": 845.035567546372
+          "url": "https://vip.wwgz.cn:5200",
+          "reachable": false,
+          "error": "direct: curl: (28) Connection timed out after 8001 milliseconds"
         },
         {
-          "url": "https://1072103612.github.io/eggtv/deps/106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34/Ncat.py",
+          "url": "https://vip.wwgz.cn:5200",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 10.798,
-          "time_total_ms": 10.919,
-          "download_bytes": 12689,
+          "time_starttransfer_ms": 3351.176,
+          "time_total_ms": 3351.277,
+          "download_bytes": 435,
           "connection_mode": "direct",
-          "download_kbps": 1134.865973303416
+          "download_kbps": 0.12675904961004417
+        }
+      ],
+      "successful_samples": 1,
+      "total_samples": 2,
+      "success_rate": 0.5,
+      "median_response_ms": 3351.2,
+      "median_total_ms": 3351.3,
+      "median_download_kbps": 0.1,
+      "status": "偶发失败"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360%E5%BD%B1%E8%A7%86.js",
+      "names": [
+        "官源 • 360"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360%E5%BD%B1%E8%A7%86.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 21.276,
+          "time_total_ms": 21.433,
+          "download_bytes": 8708,
+          "connection_mode": "direct",
+          "download_kbps": 396.76695982830216
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360%E5%BD%B1%E8%A7%86.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 18.474,
+          "time_total_ms": 18.604,
+          "download_bytes": 8708,
+          "connection_mode": "direct",
+          "download_kbps": 457.1009594710815
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 12.7,
-      "median_total_ms": 12.8,
-      "median_download_kbps": 990.0,
+      "median_response_ms": 19.9,
+      "median_total_ms": 20.0,
+      "median_download_kbps": 426.9,
       "status": "正常"
     },
     {
@@ -1343,307 +1289,29 @@
           "url": "https://1072103612.github.io/eggtv/deps/9bdea2d9819981a8ec7e1123e9e89920932963f03876abd1be25764e0b83a4df/%E8%85%BE%E4%BA%91%E9%A9%BE%E9%9B%BE.js",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 14.163,
-          "time_total_ms": 14.549,
+          "time_starttransfer_ms": 21.398,
+          "time_total_ms": 23.306,
           "download_bytes": 34462,
           "connection_mode": "direct",
-          "download_kbps": 2313.1690751941715
+          "download_kbps": 1444.0185735432935
         },
         {
           "url": "https://1072103612.github.io/eggtv/deps/9bdea2d9819981a8ec7e1123e9e89920932963f03876abd1be25764e0b83a4df/%E8%85%BE%E4%BA%91%E9%A9%BE%E9%9B%BE.js",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 11.317,
-          "time_total_ms": 11.604,
+          "time_starttransfer_ms": 18.897000000000002,
+          "time_total_ms": 20.846,
           "download_bytes": 34462,
           "connection_mode": "direct",
-          "download_kbps": 2900.232409083075
+          "download_kbps": 1614.4246797946848
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 12.7,
-      "median_total_ms": 13.1,
-      "median_download_kbps": 2606.7,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/ffd956ac8f743d1e55a6020b4bdec4daab8934946337c84f5ef27767b95f1fc0/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js",
-      "names": [
-        "官源 • 爱奇艺"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/ffd956ac8f743d1e55a6020b4bdec4daab8934946337c84f5ef27767b95f1fc0/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 15.859000000000002,
-          "time_total_ms": 16.35,
-          "download_bytes": 38172,
-          "connection_mode": "direct",
-          "download_kbps": 2279.9598623853212
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/ffd956ac8f743d1e55a6020b4bdec4daab8934946337c84f5ef27767b95f1fc0/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 11.136,
-          "time_total_ms": 11.619000000000002,
-          "download_bytes": 38172,
-          "connection_mode": "direct",
-          "download_kbps": 3208.309127291505
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 13.5,
-      "median_total_ms": 14.0,
-      "median_download_kbps": 2744.1,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/319f230a9acdb734a925178256f28e16941835af63d0ed8b1eadf27e658daa0d/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
-      "names": [
-        "红果 • 短剧"
-      ],
-      "profiles": [
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/319f230a9acdb734a925178256f28e16941835af63d0ed8b1eadf27e658daa0d/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.762,
-          "time_total_ms": 19.872,
-          "download_bytes": 470838,
-          "connection_mode": "direct",
-          "download_kbps": 23138.221335295893
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/319f230a9acdb734a925178256f28e16941835af63d0ed8b1eadf27e658daa0d/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.758,
-          "time_total_ms": 18.418,
-          "download_bytes": 470838,
-          "connection_mode": "direct",
-          "download_kbps": 24964.85689950049
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 13.8,
-      "median_total_ms": 19.1,
-      "median_download_kbps": 24051.5,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8/jsdb.py",
-      "names": [
-        "金陵 • 影视"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8/jsdb.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 15.788,
-          "time_total_ms": 15.952000000000002,
-          "download_bytes": 19757,
-          "connection_mode": "direct",
-          "download_kbps": 1209.5000822780842
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8/jsdb.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 12.541,
-          "time_total_ms": 12.796999999999999,
-          "download_bytes": 19757,
-          "connection_mode": "direct",
-          "download_kbps": 1507.6928430491523
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 14.2,
-      "median_total_ms": 14.4,
-      "median_download_kbps": 1358.6,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7/Didahd.py",
-      "names": [
-        "嘀嗒影视"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7/Didahd.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.809999999999999,
-          "time_total_ms": 14.082,
-          "download_bytes": 11297,
-          "connection_mode": "direct",
-          "download_kbps": 783.4275360389149
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7/Didahd.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 15.63,
-          "time_total_ms": 15.723,
-          "download_bytes": 11297,
-          "connection_mode": "direct",
-          "download_kbps": 701.6616779558608
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 14.7,
-      "median_total_ms": 14.9,
-      "median_download_kbps": 742.5,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/e5c8ae07f13c51992bb2f624849f3d9678ef31b148a25fdfee7b4eed49c89d29/%E8%B1%86%E7%93%A3.js",
-      "names": [
-        "豆瓣（兼容性待确认）"
-      ],
-      "profiles": [
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/e5c8ae07f13c51992bb2f624849f3d9678ef31b148a25fdfee7b4eed49c89d29/%E8%B1%86%E7%93%A3.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 11.244,
-          "time_total_ms": 11.651,
-          "download_bytes": 14703,
-          "connection_mode": "direct",
-          "download_kbps": 1232.3747693331045
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/e5c8ae07f13c51992bb2f624849f3d9678ef31b148a25fdfee7b4eed49c89d29/%E8%B1%86%E7%93%A3.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 19.674,
-          "time_total_ms": 19.936,
-          "download_bytes": 14703,
-          "connection_mode": "direct",
-          "download_kbps": 720.224640725321
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 15.5,
-      "median_total_ms": 15.8,
-      "median_download_kbps": 976.3,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/b4e07ec24ba3f6f4085566ce42a406242a088a19a0ea231253d7cf9b68892fb4/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
-      "names": [
-        "茶杯狐 • cupfox.in"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/b4e07ec24ba3f6f4085566ce42a406242a088a19a0ea231253d7cf9b68892fb4/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 17.058,
-          "time_total_ms": 17.348,
-          "download_bytes": 5009,
-          "connection_mode": "direct",
-          "download_kbps": 281.9691931346553
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/b4e07ec24ba3f6f4085566ce42a406242a088a19a0ea231253d7cf9b68892fb4/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 14.3,
-          "time_total_ms": 14.397,
-          "download_bytes": 5009,
-          "connection_mode": "direct",
-          "download_kbps": 339.76533739667985
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 15.7,
-      "median_total_ms": 15.9,
-      "median_download_kbps": 310.9,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/%E6%87%82%E7%89%87%E5%B8%9D.py",
-      "names": [
-        "懂片帝 • AI"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/%E6%87%82%E7%89%87%E5%B8%9D.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 17.212000000000003,
-          "time_total_ms": 17.316000000000003,
-          "download_bytes": 9910,
-          "connection_mode": "direct",
-          "download_kbps": 558.889719045969
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/%E6%87%82%E7%89%87%E5%B8%9D.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 15.979000000000001,
-          "time_total_ms": 16.058,
-          "download_bytes": 9910,
-          "connection_mode": "direct",
-          "download_kbps": 602.6737062523354
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 16.6,
-      "median_total_ms": 16.7,
-      "median_download_kbps": 580.8,
+      "median_response_ms": 20.1,
+      "median_total_ms": 22.1,
+      "median_download_kbps": 1529.2,
       "status": "正常"
     },
     {
@@ -1661,229 +1329,29 @@
           "url": "https://1072103612.github.io/eggtv/deps/c5e0acd8356445f0948ce970e8cad05482f501d06fc7066278b4a8d4f3a0def5/ikanpp.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 14.552000000000001,
-          "time_total_ms": 14.716,
+          "time_starttransfer_ms": 21.891000000000002,
+          "time_total_ms": 22.540000000000003,
           "download_bytes": 13736,
           "connection_mode": "direct",
-          "download_kbps": 911.5291179668388
+          "download_kbps": 595.1225598935226
         },
         {
           "url": "https://1072103612.github.io/eggtv/deps/c5e0acd8356445f0948ce970e8cad05482f501d06fc7066278b4a8d4f3a0def5/ikanpp.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 19.134,
-          "time_total_ms": 19.217000000000002,
+          "time_starttransfer_ms": 19.537,
+          "time_total_ms": 19.668000000000003,
           "download_bytes": 13736,
           "connection_mode": "direct",
-          "download_kbps": 698.0310402248009
+          "download_kbps": 682.0247356111449
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 16.8,
-      "median_total_ms": 17.0,
-      "median_download_kbps": 804.8,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3/TVB%E4%BA%91%E6%92%AD.py",
-      "names": [
-        "TVB云播"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3/TVB%E4%BA%91%E6%92%AD.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 17.085,
-          "time_total_ms": 17.247,
-          "download_bytes": 16997,
-          "connection_mode": "direct",
-          "download_kbps": 962.4069584565433
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3/TVB%E4%BA%91%E6%92%AD.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 17.099,
-          "time_total_ms": 17.174,
-          "download_bytes": 16997,
-          "connection_mode": "direct",
-          "download_kbps": 966.4977764353093
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 17.1,
-      "median_total_ms": 17.2,
-      "median_download_kbps": 964.5,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/31e2e88c9f2de2c66265b19bbfaf5e3a8961157a55910186765903c6830f1968/%E4%BC%98%E9%85%B7.js",
-      "names": [
-        "官源 • 优酷"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/31e2e88c9f2de2c66265b19bbfaf5e3a8961157a55910186765903c6830f1968/%E4%BC%98%E9%85%B7.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 21.197,
-          "time_total_ms": 22.505,
-          "download_bytes": 88165,
-          "connection_mode": "direct",
-          "download_kbps": 3825.7557348367027
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/31e2e88c9f2de2c66265b19bbfaf5e3a8961157a55910186765903c6830f1968/%E4%BC%98%E9%85%B7.js",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.419,
-          "time_total_ms": 14.878,
-          "download_bytes": 88165,
-          "connection_mode": "direct",
-          "download_kbps": 5786.9762610902
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 17.3,
-      "median_total_ms": 18.7,
-      "median_download_kbps": 4806.4,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee/%E5%8D%8E%E6%95%B0.py",
-      "names": [
-        "华数 • 影视"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee/%E5%8D%8E%E6%95%B0.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 19.329,
-          "time_total_ms": 19.897000000000002,
-          "download_bytes": 27881,
-          "connection_mode": "direct",
-          "download_kbps": 1368.4243384681106
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee/%E5%8D%8E%E6%95%B0.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 16.01,
-          "time_total_ms": 16.884,
-          "download_bytes": 27881,
-          "connection_mode": "direct",
-          "download_kbps": 1612.6237303067994
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 17.7,
-      "median_total_ms": 18.4,
-      "median_download_kbps": 1490.5,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a/OleLive.py",
-      "names": [
-        "欧乐影院 • 外"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a/OleLive.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 24.442,
-          "time_total_ms": 24.519,
-          "download_bytes": 9453,
-          "connection_mode": "direct",
-          "download_kbps": 376.50170531016767
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a/OleLive.py",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 17.353,
-          "time_total_ms": 17.427000000000003,
-          "download_bytes": 9453,
-          "connection_mode": "direct",
-          "download_kbps": 529.7208534171114
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 20.9,
-      "median_total_ms": 21.0,
-      "median_download_kbps": 453.1,
-      "status": "正常"
-    },
-    {
-      "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b/ky4kbgq7b273.json",
-      "names": [
-        "快映 • APP"
-      ],
-      "profiles": [
-        "jsm",
-        "tvbox"
-      ],
-      "attempts": [
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b/ky4kbgq7b273.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 28.655,
-          "time_total_ms": 28.715999999999998,
-          "download_bytes": 49,
-          "connection_mode": "direct",
-          "download_kbps": 1.6663728409249199
-        },
-        {
-          "url": "https://1072103612.github.io/eggtv/deps/5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b/ky4kbgq7b273.json",
-          "http_code": 200,
-          "reachable": true,
-          "time_starttransfer_ms": 13.74,
-          "time_total_ms": 13.804,
-          "download_bytes": 49,
-          "connection_mode": "direct",
-          "download_kbps": 3.466499746450304
-        }
-      ],
-      "successful_samples": 2,
-      "total_samples": 2,
-      "success_rate": 1.0,
-      "median_response_ms": 21.2,
-      "median_total_ms": 21.3,
-      "median_download_kbps": 2.6,
+      "median_response_ms": 20.7,
+      "median_total_ms": 21.1,
+      "median_download_kbps": 638.6,
       "status": "正常"
     },
     {
@@ -1901,29 +1369,148 @@
           "url": "https://1072103612.github.io/eggtv/deps/a6fcb038110e9cd0df34d5f8e79fe7237bd22f06807dc94fd1bc0587d8decae5/%E7%99%BE%E5%BF%99%E6%97%A0%E6%9E%9C.js",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 32.925999999999995,
-          "time_total_ms": 32.98800000000001,
+          "time_starttransfer_ms": 22.07,
+          "time_total_ms": 22.197000000000003,
           "download_bytes": 7944,
           "connection_mode": "direct",
-          "download_kbps": 235.1707439068752
+          "download_kbps": 349.49824300581156
         },
         {
           "url": "https://1072103612.github.io/eggtv/deps/a6fcb038110e9cd0df34d5f8e79fe7237bd22f06807dc94fd1bc0587d8decae5/%E7%99%BE%E5%BF%99%E6%97%A0%E6%9E%9C.js",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 11.285,
-          "time_total_ms": 11.395000000000001,
+          "time_starttransfer_ms": 20.101999999999997,
+          "time_total_ms": 20.611,
           "download_bytes": 7944,
           "connection_mode": "direct",
-          "download_kbps": 680.8084686265905
+          "download_kbps": 376.3918538644413
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 21.1,
+      "median_total_ms": 21.4,
+      "median_download_kbps": 362.9,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/e5c8ae07f13c51992bb2f624849f3d9678ef31b148a25fdfee7b4eed49c89d29/%E8%B1%86%E7%93%A3.js",
+      "names": [
+        "豆瓣（兼容性待确认）"
+      ],
+      "profiles": [
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/e5c8ae07f13c51992bb2f624849f3d9678ef31b148a25fdfee7b4eed49c89d29/%E8%B1%86%E7%93%A3.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 20.559,
+          "time_total_ms": 21.492,
+          "download_bytes": 14703,
+          "connection_mode": "direct",
+          "download_kbps": 668.0810737716359
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/e5c8ae07f13c51992bb2f624849f3d9678ef31b148a25fdfee7b4eed49c89d29/%E8%B1%86%E7%93%A3.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 23.049,
+          "time_total_ms": 23.483,
+          "download_bytes": 14703,
+          "connection_mode": "direct",
+          "download_kbps": 611.4379950389643
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 21.8,
+      "median_total_ms": 22.5,
+      "median_download_kbps": 639.8,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/b4e07ec24ba3f6f4085566ce42a406242a088a19a0ea231253d7cf9b68892fb4/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
+      "names": [
+        "茶杯狐 • cupfox.in"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/b4e07ec24ba3f6f4085566ce42a406242a088a19a0ea231253d7cf9b68892fb4/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 24.19,
+          "time_total_ms": 24.302,
+          "download_bytes": 5009,
+          "connection_mode": "direct",
+          "download_kbps": 201.28390924615258
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/b4e07ec24ba3f6f4085566ce42a406242a088a19a0ea231253d7cf9b68892fb4/%E8%8C%B6%E6%9D%AF%E7%8B%90.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 19.751,
+          "time_total_ms": 19.847,
+          "download_bytes": 5009,
+          "connection_mode": "direct",
+          "download_kbps": 246.46553950219177
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 22.0,
+      "median_total_ms": 22.1,
+      "median_download_kbps": 223.9,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8/jsdb.py",
+      "names": [
+        "金陵 • 影视"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8/jsdb.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 21.6,
+          "time_total_ms": 22.623,
+          "download_bytes": 19757,
+          "connection_mode": "direct",
+          "download_kbps": 852.8464532776378
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/af4373c215b189dc02ae8638a024970dbb2e3b308ed14db602663e570c7ceaf8/jsdb.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 22.665000000000003,
+          "time_total_ms": 23.694,
+          "download_bytes": 19757,
+          "connection_mode": "direct",
+          "download_kbps": 814.2966705706086
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
       "median_response_ms": 22.1,
-      "median_total_ms": 22.2,
-      "median_download_kbps": 458.0,
+      "median_total_ms": 23.2,
+      "median_download_kbps": 833.6,
       "status": "正常"
     },
     {
@@ -1941,21 +1528,61 @@
           "url": "https://1072103612.github.io/eggtv/deps/b1582caa207bb40996244b7df3f46f0d08a57bacec37ce7190599d80046bceaa/ITalkBBTV.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 29.214,
-          "time_total_ms": 29.305999999999997,
+          "time_starttransfer_ms": 23.76,
+          "time_total_ms": 23.976,
           "download_bytes": 10066,
           "connection_mode": "direct",
-          "download_kbps": 335.42885842489596
+          "download_kbps": 409.99658512679343
         },
         {
           "url": "https://1072103612.github.io/eggtv/deps/b1582caa207bb40996244b7df3f46f0d08a57bacec37ce7190599d80046bceaa/ITalkBBTV.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 15.549999999999999,
-          "time_total_ms": 15.644000000000002,
+          "time_starttransfer_ms": 20.625999999999998,
+          "time_total_ms": 20.761000000000003,
           "download_bytes": 10066,
           "connection_mode": "direct",
-          "download_kbps": 628.3609131296344
+          "download_kbps": 473.48769929194157
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 22.2,
+      "median_total_ms": 22.4,
+      "median_download_kbps": 441.7,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b/ky4kbgq7b273.json",
+      "names": [
+        "快映 • APP"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b/ky4kbgq7b273.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 23.697,
+          "time_total_ms": 23.765,
+          "download_bytes": 49,
+          "connection_mode": "direct",
+          "download_kbps": 2.0135309278350513
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/5a2dd8af89a477a7e5540a812730b7f9bc1fac69f2cb4a34b8d30aaddac0e00b/ky4kbgq7b273.json",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 21.13,
+          "time_total_ms": 21.195999999999998,
+          "download_bytes": 49,
+          "connection_mode": "direct",
+          "download_kbps": 2.2575751321003965
         }
       ],
       "successful_samples": 2,
@@ -1963,7 +1590,87 @@
       "success_rate": 1.0,
       "median_response_ms": 22.4,
       "median_total_ms": 22.5,
-      "median_download_kbps": 481.9,
+      "median_download_kbps": 2.1,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/31e2e88c9f2de2c66265b19bbfaf5e3a8961157a55910186765903c6830f1968/%E4%BC%98%E9%85%B7.js",
+      "names": [
+        "官源 • 优酷"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/31e2e88c9f2de2c66265b19bbfaf5e3a8961157a55910186765903c6830f1968/%E4%BC%98%E9%85%B7.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 23.093,
+          "time_total_ms": 31.733999999999998,
+          "download_bytes": 88165,
+          "connection_mode": "direct",
+          "download_kbps": 2713.1352118390373
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/31e2e88c9f2de2c66265b19bbfaf5e3a8961157a55910186765903c6830f1968/%E4%BC%98%E9%85%B7.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 22.558999999999997,
+          "time_total_ms": 29.123,
+          "download_bytes": 88165,
+          "connection_mode": "direct",
+          "download_kbps": 2956.3792470727603
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 22.8,
+      "median_total_ms": 30.4,
+      "median_download_kbps": 2834.8,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee/%E5%8D%8E%E6%95%B0.py",
+      "names": [
+        "华数 • 影视"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee/%E5%8D%8E%E6%95%B0.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 21.924,
+          "time_total_ms": 22.916,
+          "download_bytes": 27881,
+          "connection_mode": "direct",
+          "download_kbps": 1188.145359683191
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/f705f46a57f1c8149cd82f9c2b8c1842658d46e686a0701c022181a03b129aee/%E5%8D%8E%E6%95%B0.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 24.377,
+          "time_total_ms": 24.558,
+          "download_bytes": 27881,
+          "connection_mode": "direct",
+          "download_kbps": 1108.7034393069468
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 23.2,
+      "median_total_ms": 23.7,
+      "median_download_kbps": 1148.4,
       "status": "正常"
     },
     {
@@ -1981,29 +1688,148 @@
           "url": "https://1072103612.github.io/eggtv/deps/1e17f36c853631b7d95a60af2c011c422a71023790176b1441480243ace21daa/%E5%8D%8E%E8%B0%8A%E5%BD%B1%E8%A7%86.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 30.009999999999998,
-          "time_total_ms": 31.975000000000005,
+          "time_starttransfer_ms": 23.304,
+          "time_total_ms": 24.355,
           "download_bytes": 29646,
           "connection_mode": "direct",
-          "download_kbps": 905.4314894448787
+          "download_kbps": 1188.7157411209196
         },
         {
           "url": "https://1072103612.github.io/eggtv/deps/1e17f36c853631b7d95a60af2c011c422a71023790176b1441480243ace21daa/%E5%8D%8E%E8%B0%8A%E5%BD%B1%E8%A7%86.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 17.798000000000002,
-          "time_total_ms": 18.311999999999998,
+          "time_starttransfer_ms": 23.254,
+          "time_total_ms": 24.745,
           "download_bytes": 29646,
           "connection_mode": "direct",
-          "download_kbps": 1580.9945322739188
+          "download_kbps": 1169.9806779147302
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 23.9,
-      "median_total_ms": 25.1,
-      "median_download_kbps": 1243.2,
+      "median_response_ms": 23.3,
+      "median_total_ms": 24.6,
+      "median_download_kbps": 1179.3,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7/Didahd.py",
+      "names": [
+        "嘀嗒影视"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7/Didahd.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 20.999,
+          "time_total_ms": 21.133,
+          "download_bytes": 11297,
+          "connection_mode": "direct",
+          "download_kbps": 522.0378821038187
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/8952b6c96b5cbe269b57cf6175adae93611f3a9f13b3562c3bae05eb12cb40d7/Didahd.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 26.339000000000002,
+          "time_total_ms": 26.495,
+          "download_bytes": 11297,
+          "connection_mode": "direct",
+          "download_kbps": 416.3890002830723
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 23.7,
+      "median_total_ms": 23.8,
+      "median_download_kbps": 469.2,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/7877af94f94a255f739539442f6e2e3621a7fc94c62aa27adb07e3b8e8932aed/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
+      "names": [
+        "新闪雷（兼容性待确认）"
+      ],
+      "profiles": [
+        "jsm"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/7877af94f94a255f739539442f6e2e3621a7fc94c62aa27adb07e3b8e8932aed/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 25.932,
+          "time_total_ms": 26.013,
+          "download_bytes": 1087,
+          "connection_mode": "direct",
+          "download_kbps": 40.80742080882635
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/7877af94f94a255f739539442f6e2e3621a7fc94c62aa27adb07e3b8e8932aed/%E6%96%B0%E9%97%AA%E9%9B%B7.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 21.761,
+          "time_total_ms": 21.865,
+          "download_bytes": 1087,
+          "connection_mode": "direct",
+          "download_kbps": 48.54897953350103
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 23.8,
+      "median_total_ms": 23.9,
+      "median_download_kbps": 44.7,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34/Ncat.py",
+      "names": [
+        "网飞猫"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34/Ncat.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 23.552,
+          "time_total_ms": 23.762999999999998,
+          "download_bytes": 12689,
+          "connection_mode": "direct",
+          "download_kbps": 521.4662106005134
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/106f7357f7fd9012c0b1c57433ededd37abf1219aa6b11b46e494f588394fb34/Ncat.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 25.53,
+          "time_total_ms": 25.975,
+          "download_bytes": 12689,
+          "connection_mode": "direct",
+          "download_kbps": 477.05877045235803
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 24.5,
+      "median_total_ms": 24.9,
+      "median_download_kbps": 499.3,
       "status": "正常"
     },
     {
@@ -2021,36 +1847,36 @@
           "url": "https://1072103612.github.io/eggtv/deps/d129c4cc004baf3188a71cbdf9b56ba546e633efea074e74042653e0d78e3a6a/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 15.932000000000002,
-          "time_total_ms": 16.174,
+          "time_starttransfer_ms": 29.035999999999998,
+          "time_total_ms": 30.041999999999998,
           "download_bytes": 10420,
           "connection_mode": "direct",
-          "download_kbps": 629.1443829603066
+          "download_kbps": 338.71850242993145
         },
         {
           "url": "https://1072103612.github.io/eggtv/deps/d129c4cc004baf3188a71cbdf9b56ba546e633efea074e74042653e0d78e3a6a/%E5%8E%82%E9%95%BF%E8%B5%84%E6%BA%90.js",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 33.93,
-          "time_total_ms": 34.171,
+          "time_starttransfer_ms": 21.288999999999998,
+          "time_total_ms": 21.41,
           "download_bytes": 10420,
           "connection_mode": "direct",
-          "download_kbps": 297.7899754177519
+          "download_kbps": 475.28170247547877
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 24.9,
-      "median_total_ms": 25.2,
-      "median_download_kbps": 463.5,
+      "median_response_ms": 25.2,
+      "median_total_ms": 25.7,
+      "median_download_kbps": 407.0,
       "status": "正常"
     },
     {
       "group": "resource",
-      "url": "https://1072103612.github.io/eggtv/deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360%E5%BD%B1%E8%A7%86.js",
+      "url": "https://1072103612.github.io/eggtv/deps/6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a/OleLive.py",
       "names": [
-        "官源 • 360"
+        "欧乐影院 • 外"
       ],
       "profiles": [
         "jsm",
@@ -2058,32 +1884,191 @@
       ],
       "attempts": [
         {
-          "url": "https://1072103612.github.io/eggtv/deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360%E5%BD%B1%E8%A7%86.js",
+          "url": "https://1072103612.github.io/eggtv/deps/6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a/OleLive.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 41.406,
-          "time_total_ms": 41.469,
-          "download_bytes": 8708,
+          "time_starttransfer_ms": 23.584999999999997,
+          "time_total_ms": 23.717,
+          "download_bytes": 9453,
           "connection_mode": "direct",
-          "download_kbps": 205.066585883431
+          "download_kbps": 389.23326358730026
         },
         {
-          "url": "https://1072103612.github.io/eggtv/deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360%E5%BD%B1%E8%A7%86.js",
+          "url": "https://1072103612.github.io/eggtv/deps/6769cc5a56a9dbb33ab0cd3c5adbd873a20c22befffafd7f7cb48f294e66175a/OleLive.py",
           "http_code": 200,
           "reachable": true,
-          "time_starttransfer_ms": 14.442,
-          "time_total_ms": 14.538,
-          "download_bytes": 8708,
+          "time_starttransfer_ms": 28.127,
+          "time_total_ms": 28.266,
+          "download_bytes": 9453,
           "connection_mode": "direct",
-          "download_kbps": 584.943338148301
+          "download_kbps": 326.59185284440673
         }
       ],
       "successful_samples": 2,
       "total_samples": 2,
       "success_rate": 1.0,
-      "median_response_ms": 27.9,
-      "median_total_ms": 28.0,
-      "median_download_kbps": 395.0,
+      "median_response_ms": 25.9,
+      "median_total_ms": 26.0,
+      "median_download_kbps": 357.9,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3/TVB%E4%BA%91%E6%92%AD.py",
+      "names": [
+        "TVB云播"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3/TVB%E4%BA%91%E6%92%AD.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 20.504,
+          "time_total_ms": 21.511,
+          "download_bytes": 16997,
+          "connection_mode": "direct",
+          "download_kbps": 771.6346433220214
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/cdbc86774b03ac922cfdd2c34662dac21fec378cd9c5e41cd0e9ac3cf1e852e3/TVB%E4%BA%91%E6%92%AD.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 37.094,
+          "time_total_ms": 38.065000000000005,
+          "download_bytes": 16997,
+          "connection_mode": "direct",
+          "download_kbps": 436.0602341389728
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 28.8,
+      "median_total_ms": 29.8,
+      "median_download_kbps": 603.8,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/%E6%87%82%E7%89%87%E5%B8%9D.py",
+      "names": [
+        "懂片帝 • AI"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/%E6%87%82%E7%89%87%E5%B8%9D.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 24.281,
+          "time_total_ms": 24.398,
+          "download_bytes": 9910,
+          "connection_mode": "direct",
+          "download_kbps": 396.6609711861628
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/%E6%87%82%E7%89%87%E5%B8%9D.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 33.685,
+          "time_total_ms": 33.824,
+          "download_bytes": 9910,
+          "connection_mode": "direct",
+          "download_kbps": 286.1203398474456
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 29.0,
+      "median_total_ms": 29.1,
+      "median_download_kbps": 341.4,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/ffd956ac8f743d1e55a6020b4bdec4daab8934946337c84f5ef27767b95f1fc0/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js",
+      "names": [
+        "官源 • 爱奇艺"
+      ],
+      "profiles": [
+        "jsm",
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/ffd956ac8f743d1e55a6020b4bdec4daab8934946337c84f5ef27767b95f1fc0/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 34.749,
+          "time_total_ms": 37.786,
+          "download_bytes": 38172,
+          "connection_mode": "direct",
+          "download_kbps": 986.5384997088869
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/ffd956ac8f743d1e55a6020b4bdec4daab8934946337c84f5ef27767b95f1fc0/%E5%A5%87%E7%8F%8D%E5%BC%82%E5%85%BD.js",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 23.304,
+          "time_total_ms": 25.013,
+          "download_bytes": 38172,
+          "connection_mode": "direct",
+          "download_kbps": 1490.3187842321993
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 29.0,
+      "median_total_ms": 31.4,
+      "median_download_kbps": 1238.4,
+      "status": "正常"
+    },
+    {
+      "group": "resource",
+      "url": "https://1072103612.github.io/eggtv/deps/319f230a9acdb734a925178256f28e16941835af63d0ed8b1eadf27e658daa0d/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+      "names": [
+        "红果 • 短剧"
+      ],
+      "profiles": [
+        "tvbox"
+      ],
+      "attempts": [
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/319f230a9acdb734a925178256f28e16941835af63d0ed8b1eadf27e658daa0d/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 30.387,
+          "time_total_ms": 45.324999999999996,
+          "download_bytes": 470838,
+          "connection_mode": "direct",
+          "download_kbps": 10144.572186982901
+        },
+        {
+          "url": "https://1072103612.github.io/eggtv/deps/319f230a9acdb734a925178256f28e16941835af63d0ed8b1eadf27e658daa0d/%E7%BA%A2%E6%9E%9C%E7%9F%AD%E5%89%A7.py",
+          "http_code": 200,
+          "reachable": true,
+          "time_starttransfer_ms": 56.175000000000004,
+          "time_total_ms": 71.70400000000001,
+          "download_bytes": 470838,
+          "connection_mode": "direct",
+          "download_kbps": 6412.511636380118
+        }
+      ],
+      "successful_samples": 2,
+      "total_samples": 2,
+      "success_rate": 1.0,
+      "median_response_ms": 43.3,
+      "median_total_ms": 58.5,
+      "median_download_kbps": 8278.5,
       "status": "正常"
     }
   ],
@@ -2454,7 +2439,8 @@
       "summary": {
         "working": 10,
         "unsupported": 3,
-        "ignores_keyword": 3
+        "ignores_keyword": 2,
+        "unavailable": 1
       },
       "disabled_search": [
         {
@@ -2782,11 +2768,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "小明和外星阿绿的搞笑日常",
-                "爱情保卫战2026",
-                "开心锤锤",
                 "罪爱",
-                "大医本草堂"
+                "大医本草堂",
+                "开心锤锤",
+                "第三调解室",
+                "小明和外星阿绿的搞笑日常"
               ],
               "keyword": "流浪地球"
             },
@@ -2795,11 +2781,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "小明和外星阿绿的搞笑日常",
-                "爱情保卫战2026",
-                "开心锤锤",
                 "罪爱",
-                "大医本草堂"
+                "大医本草堂",
+                "开心锤锤",
+                "第三调解室",
+                "小明和外星阿绿的搞笑日常"
               ],
               "keyword": "肖申克"
             }
@@ -2942,11 +2928,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "萤火虫的出嫁",
-                "桃源暗鬼 ～日光・华严之泷篇～",
-                "某暗部的少女共栖",
-                "我家的弟弟们真是让您费心了",
-                "药屋少女的呢喃第三季"
+                "我的大小姐",
+                "偏爱之恋2",
+                "音乐缘计划3",
+                "请再好好活一次",
+                "名侦探学院 第十季"
               ],
               "keyword": "流浪地球"
             },
@@ -2955,11 +2941,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "萤火虫的出嫁",
-                "桃源暗鬼 ～日光・华严之泷篇～",
-                "某暗部的少女共栖",
-                "我家的弟弟们真是让您费心了",
-                "药屋少女的呢喃第三季"
+                "我的大小姐",
+                "偏爱之恋2",
+                "音乐缘计划3",
+                "请再好好活一次",
+                "名侦探学院 第十季"
               ],
               "keyword": "肖申克"
             }
@@ -3049,45 +3035,30 @@
           "probe": "catalog-list-v1",
           "samples": [
             {
-              "status": "ok",
-              "count": 20,
-              "matches": [],
-              "sample": [
-                "某暗部的少女共栖",
-                "桃源暗鬼 ～日光?华严之泷篇～",
-                "萤火虫的出嫁",
-                "药屋少女的呢喃第三季",
-                "恶魔纹章"
-              ],
+              "status": "error",
+              "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
               "keyword": "流浪地球"
             },
             {
-              "status": "ok",
-              "count": 20,
-              "matches": [],
-              "sample": [
-                "某暗部的少女共栖",
-                "桃源暗鬼 ～日光?华严之泷篇～",
-                "萤火虫的出嫁",
-                "药屋少女的呢喃第三季",
-                "恶魔纹章"
-              ],
+              "status": "error",
+              "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
               "keyword": "肖申克"
             }
           ],
-          "status": "ignores_keyword",
+          "status": "unavailable",
           "disabled_reason": "ignores_keyword"
         }
       ],
       "version": 1,
       "profile": "jsm",
-      "checked_at": "2026-12-18T21:59:03.595062+00:00"
+      "checked_at": "2026-12-19T05:12:09.573433+00:00"
     },
     "tvbox": {
       "summary": {
         "working": 10,
         "unsupported": 3,
-        "ignores_keyword": 3
+        "ignores_keyword": 2,
+        "unavailable": 1
       },
       "disabled_search": [
         {
@@ -3377,11 +3348,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "小明和外星阿绿的搞笑日常",
-                "爱情保卫战2026",
-                "开心锤锤",
                 "罪爱",
-                "大医本草堂"
+                "大医本草堂",
+                "开心锤锤",
+                "第三调解室",
+                "小明和外星阿绿的搞笑日常"
               ],
               "keyword": "流浪地球"
             },
@@ -3390,11 +3361,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "小明和外星阿绿的搞笑日常",
-                "爱情保卫战2026",
-                "开心锤锤",
                 "罪爱",
-                "大医本草堂"
+                "大医本草堂",
+                "开心锤锤",
+                "第三调解室",
+                "小明和外星阿绿的搞笑日常"
               ],
               "keyword": "肖申克"
             }
@@ -3571,11 +3542,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "萤火虫的出嫁",
-                "桃源暗鬼 ～日光・华严之泷篇～",
-                "某暗部的少女共栖",
-                "我家的弟弟们真是让您费心了",
-                "药屋少女的呢喃第三季"
+                "我的大小姐",
+                "偏爱之恋2",
+                "音乐缘计划3",
+                "请再好好活一次",
+                "名侦探学院 第十季"
               ],
               "keyword": "流浪地球"
             },
@@ -3584,11 +3555,11 @@
               "count": 20,
               "matches": [],
               "sample": [
-                "萤火虫的出嫁",
-                "桃源暗鬼 ～日光・华严之泷篇～",
-                "某暗部的少女共栖",
-                "我家的弟弟们真是让您费心了",
-                "药屋少女的呢喃第三季"
+                "我的大小姐",
+                "偏爱之恋2",
+                "音乐缘计划3",
+                "请再好好活一次",
+                "名侦探学院 第十季"
               ],
               "keyword": "肖申克"
             }
@@ -3678,39 +3649,23 @@
           "probe": "catalog-list-v1",
           "samples": [
             {
-              "status": "ok",
-              "count": 20,
-              "matches": [],
-              "sample": [
-                "某暗部的少女共栖",
-                "桃源暗鬼 ～日光?华严之泷篇～",
-                "萤火虫的出嫁",
-                "药屋少女的呢喃第三季",
-                "恶魔纹章"
-              ],
+              "status": "error",
+              "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E6%B5%81%E6%B5%AA%E5%9C%B0%E7%90%83&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
               "keyword": "流浪地球"
             },
             {
-              "status": "ok",
-              "count": 20,
-              "matches": [],
-              "sample": [
-                "某暗部的少女共栖",
-                "桃源暗鬼 ～日光?华严之泷篇～",
-                "萤火虫的出嫁",
-                "药屋少女的呢喃第三季",
-                "恶魔纹章"
-              ],
+              "status": "error",
+              "message": "failed to fetch https://api.zuidapi.com/api.php/provide/vod/?ac=list&wd=%E8%82%96%E7%94%B3%E5%85%8B&pg=1: direct: curl: (28) Operation timed out after 10002 milliseconds with 0 bytes received",
               "keyword": "肖申克"
             }
           ],
-          "status": "ignores_keyword",
+          "status": "unavailable",
           "disabled_reason": "ignores_keyword"
         }
       ],
       "version": 1,
       "profile": "tvbox",
-      "checked_at": "2026-12-18T21:59:07.777940+00:00"
+      "checked_at": "2026-12-19T05:12:33.656706+00:00"
     }
   },
   "critical_ok": true,
