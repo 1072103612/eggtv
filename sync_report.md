@@ -1,6 +1,6 @@
 # 🥚 蛋壳影院 - 同步报告
 
-**同步时间**: 2026-12-22 00:35:28 UTC
+**同步时间**: 2026-12-22 14:00:09 UTC
 
 ---
 
@@ -8,7 +8,7 @@
 
 - **来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
-- **保留站点**: 65 个 ✅
+- **保留站点**: 64 个 ✅
 - **移除站点**: 89 个 🗑️
 - **通用首页校验**: 32 个分类，20 条影片，详情和封面请求通过；保留原首页标识
 - **搜索接口检查**: {'working': 10, 'unsupported': 3, 'ignores_keyword': 3}
@@ -32,7 +32,6 @@
 - 玩偶 • 4K
 - 快映 • 4K
 - 木偶 • 4K
-- 蜡笔 • 4K
 - 闪电 • 4K
 - 多多 • 4K
 - 虎斑 • 4K
@@ -41,6 +40,7 @@
 - 七味 • 4K
 - 立播 • 4K
 - 搬运 • 4K
+- 指南 • 4K
 - ... 还有 69 个
 
 ---
@@ -49,9 +49,9 @@
 
 - **来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
 - **首选来源**: https://raw.githubusercontent.com/qist/tvbox/master/jsm.json
-- **保留站点**: 74 个 ✅
+- **保留站点**: 73 个 ✅
 - **移除站点**: 80 个 🗑️
-- **搜索接口检查**: {'working': 10, 'unsupported': 3, 'ignores_keyword': 3}
+- **搜索接口检查**: {'working': 10, 'unsupported': 3, 'no_matches': 1, 'ignores_keyword': 2}
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 天涯 — unsupported
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 索尼[直连] — unsupported
 - **暂停参与聚合搜索（保留浏览）**: 影视 • 建安 — ignores_keyword
@@ -70,7 +70,6 @@
 - 玩偶 • 4K
 - 快映 • 4K
 - 木偶 • 4K
-- 蜡笔 • 4K
 - 闪电 • 4K
 - 多多 • 4K
 - 虎斑 • 4K
@@ -81,6 +80,7 @@
 - 搬运 • 4K
 - 指南 • 4K
 - 茉莉 • 4K
+- 泡沫 • 4K
 - ... 还有 60 个
 
 ---
