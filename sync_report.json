@@ -1,10 +1,10 @@
 {
-  "sync_time": "2026-12-23T22:56:17.534242+00:00",
+  "sync_time": "2026-12-24T06:03:08.352521+00:00",
   "profiles": [
     {
       "name": "jsm",
       "source": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
-      "sites_kept": 64,
+      "sites_kept": 66,
       "sites_removed": 89,
       "removed_sites": [
         "搜索 • 豆瓣",
@@ -103,7 +103,8 @@
       },
       "changed_files": [
         "search_health_jsm.json",
-        "jar/mirror-f30709a53c0cddd1504477a50e6b7db2.jar",
+        "jar/jsm_spider.jar",
+        "jar/mirror-979a0f38641dc90f27fcb0f1209cf025.jar",
         "deps/293b5fee547ce6538ffe2ff1847c865ce13837a8151035394de3bde478210e18/catvod.js",
         "deps/b6baac8b1e6d2a5061a065362c8434484b69cfb9e87b8b6d75f6d52d8adc256c/dual.js",
         "deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360影视.js",
@@ -127,7 +128,8 @@
         "deps/1e17f36c853631b7d95a60af2c011c422a71023790176b1441480243ace21daa/华谊影视.py",
         "deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/懂片帝.py",
         "jsm_upstream.json",
-        "playback_candidates_jsm.json"
+        "playback_candidates_jsm.json",
+        "jsm_backup.json"
       ],
       "status": "updated",
       "using_fallback": false,
@@ -142,9 +144,8 @@
       ],
       "search": {
         "summary": {
-          "working": 9,
+          "working": 10,
           "unsupported": 3,
-          "unavailable": 1,
           "ignores_keyword": 3
         },
         "disabled_search": [
@@ -190,7 +191,7 @@
     {
       "name": "tvbox",
       "source": "https://raw.githubusercontent.com/qist/tvbox/master/jsm.json",
-      "sites_kept": 73,
+      "sites_kept": 75,
       "sites_removed": 80,
       "removed_sites": [
         "配置 • 中心",
@@ -280,7 +281,8 @@
       },
       "changed_files": [
         "search_health_tvbox.json",
-        "jar/mirror-f30709a53c0cddd1504477a50e6b7db2.jar",
+        "jar/tvbox_spider.jar",
+        "jar/mirror-979a0f38641dc90f27fcb0f1209cf025.jar",
         "deps/293b5fee547ce6538ffe2ff1847c865ce13837a8151035394de3bde478210e18/catvod.js",
         "deps/b6baac8b1e6d2a5061a065362c8434484b69cfb9e87b8b6d75f6d52d8adc256c/dual.js",
         "deps/352bb65ab748cb387901b810a5c0be744052378d5a61062ab93ab313078e87fa/360影视.js",
@@ -303,7 +305,8 @@
         "deps/c5d2dd882cc2017dbda0d2d15a1ba959db88884df7c009175239c695d355606d/懂片帝.py",
         "deps/a1833bbf4c89a41eb70de7a1149c2c00e4e9d2d92127e706b7de470107a05609/红果短剧.py",
         "tvbox_upstream.json",
-        "playback_candidates_tvbox.json"
+        "playback_candidates_tvbox.json",
+        "tvbox_config.json"
       ],
       "status": "updated",
       "using_fallback": false,
@@ -318,9 +321,8 @@
       ],
       "search": {
         "summary": {
-          "working": 9,
+          "working": 10,
           "unsupported": 3,
-          "unavailable": 1,
           "ignores_keyword": 3
         },
         "disabled_search": [
