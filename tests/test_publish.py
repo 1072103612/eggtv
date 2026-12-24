@@ -6,6 +6,7 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import quote
 
 from tests.fixtures import copy_release, fetch
 from tools import eggtv_assets as a, eggtv_publish, eggtv_sync as sync, retention as r
@@ -82,6 +83,13 @@ class CommitTests(unittest.TestCase):
         network.reset_mock()
         sync.sync(self.root, {}, publish=True, restore=True)
         network.assert_not_called()
-        self.assertTrue(all((self.root / name).read_bytes() == old for name in a.CONFIGS))
+        # Without credentials rollback targets Pages, even for a COS snapshot.
+        # Rebuild on the original host to compare every URL and nested JS hash.
+        base, keys = sync.local_release(self.root)
+        self.assertEqual(base, a.PAGES)
+        restored = json.loads((self.root / a.MAIN).read_bytes())
+        files = {base + "/" + quote(k): (self.root / k).read_bytes() for k in keys}
+        original, _ = a.bundle(restored, base + "/" + a.MAIN,
+                               a.asset_base(json.loads(old)), files.__getitem__)
+        self.assertEqual(a.json_bytes(original), old)
         self.assertEqual((self.root / "search_state.json").read_bytes(), old_state)
-        sync.local_release(self.root)
