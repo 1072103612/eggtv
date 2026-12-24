@@ -1,60 +1,87 @@
+import json
+import os
 import subprocess
+import tempfile
 import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import patch
 
-from tools.eggtv_publish import push_with_retry
+from tests.fixtures import copy_release, fetch
+from tools import eggtv_assets as a, eggtv_publish, eggtv_sync as sync, retention as r
 
 
-class PushTests(unittest.TestCase):
-    def fake_git(self, failures, remote="parent"):
-        calls, outcomes = [], iter(failures)
+class RetentionTests(unittest.TestCase):
+    def test_distinct_versions_window_minimum_and_no_clock_noise(self):
+        today = date(2026, 12, 25)
+        history = [(today - timedelta(days=i), {"common", str(i)}) for i in range(1, 9)]
+        current = {"common", "today"}
+        versions = r.rotate(history, current, today)
+        self.assertEqual(versions, [(today, current), *history[:5]])
+        self.assertEqual(r.unpack(r.pack(versions)), versions)
+        later = today + timedelta(days=60)
+        self.assertIs(r.rotate(versions, current, later), versions)
+        self.assertEqual(r.rotate(versions, {"next"}, later)[1:], versions[:2])
+        self.assertEqual(len(r.rotate(versions, history[0][1], today)), 6)
+        self.assertEqual(len(r.rotate(history, current, today + timedelta(days=27))), 4)
 
-        def run(args):
-            calls.append(args)
-            if args[0] == "rev-parse":
-                return subprocess.CompletedProcess(args, 0, "head" if args[1] == "HEAD" else "parent", "")
-            if args[0] == "ls-remote":
-                return subprocess.CompletedProcess(args, 0, remote + "\trefs/heads/main\n", "")
-            self.assertEqual(args, ["push", "origin", "HEAD:refs/heads/main"])
-            error = next(outcomes)
-            return subprocess.CompletedProcess(args, 1 if error else 0, "", error)
-        return run, calls
+    def test_non_hash_paths_are_protected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for key in ("jar/spider.jar", "jar/tvbox_spider.jar", "deps/local/test.js", "../elsewhere"):
+                with self.assertRaises(ValueError):
+                    r.prune(Path(tmp), {key})
 
-    def test_internal_server_error_is_retried_without_force(self):
-        run, calls = self.fake_git(["remote: Internal Server Error", "HTTP 503", ""])
-        delays = []
-        push_with_retry(".", run=run, sleep=delays.append)
-        self.assertEqual(len([call for call in calls if call[0] == "push"]), 3)
-        self.assertEqual(delays, [2, 4])
-        self.assertFalse(any("--force" in call for call in calls))
 
-    def test_lost_response_after_success_is_recognized(self):
-        run, calls = self.fake_git(["RPC failed"], remote="head")
-        push_with_retry(".", run=run, sleep=lambda _: self.fail("Already pushed"))
-        self.assertEqual(len([call for call in calls if call[0] == "push"]), 1)
+class CommitTests(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, stderr=subprocess.PIPE)
 
-    def test_concurrent_remote_edit_is_preserved(self):
-        run, _ = self.fake_git(["fetch first"], remote="somebody-elses-commit")
-        with self.assertRaisesRegex(RuntimeError, "没有覆盖远端"):
-            push_with_retry(".", run=run, sleep=lambda _: self.fail("Do not retry concurrent edits"))
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        copy_release(self.root)
+        (self.root / "jar/spider.jar").write_bytes(b"local-only")
+        self.git("init", "-q")
+        for name, value in (("user.name", "unit"), ("user.email", "unit@example.test"),
+                            ("core.autocrlf", "false"), ("commit.gpgsign", "false"),
+                            ("core.hooksPath", ".no-hooks")):
+            self.git("config", name, value)
+        self.git("add", ".")
+        self.git("commit", "-qm", "baseline")
 
-    def test_permission_failures_are_not_retried(self):
-        run, calls = self.fake_git(["HTTP 403: permission denied"])
-        with self.assertRaises(RuntimeError):
-            push_with_retry(".", run=run, sleep=lambda _: self.fail("Do not retry authentication"))
-        self.assertEqual(len([call for call in calls if call[0] == "push"]), 1)
+    def test_no_commit_for_diagnostics_or_manifest_alone(self):
+        for key in ("retention_manifest.json", "sync_report.json", "jar/spider.jar"):
+            (self.root / key).write_bytes(b"noise")
+        self.assertFalse(eggtv_publish.commit_release(self.root))
+        self.assertEqual(self.git("rev-list", "--count", "HEAD").strip(), b"1")
 
-    def test_timeout_is_retried_and_retry_budget_is_bounded(self):
-        run, _ = self.fake_git(["", ""])
-        count = [0]
-        def timed_out(args):
-            if args[0] == "push" and count[0] == 0:
-                count[0] += 1
-                raise subprocess.TimeoutExpired("git push", 120)
-            return run(args)
-        delays = []
-        push_with_retry(".", run=timed_out, sleep=delays.append)
-        self.assertEqual(delays, [2])
-        run, calls = self.fake_git(["HTTP 503"] * 4)
-        with self.assertRaises(RuntimeError):
-            push_with_retry(".", run=run, sleep=lambda _: None)
-        self.assertEqual(len([call for call in calls if call[0] == "push"]), 4)
+    def test_search_change_committed_once_with_no_unrelated_files(self):
+        (self.root / "search_state.json").write_bytes(b'{"changed":{}}\n')
+        (self.root / "connection_test.json").write_bytes(b"local")
+        self.assertTrue(eggtv_publish.commit_release(self.root))
+        self.assertFalse(eggtv_publish.commit_release(self.root))
+        self.assertEqual(self.git("diff", "--name-only", "HEAD^", "HEAD").strip(), b"search_state.json")
+
+    @patch.dict(os.environ, {"TENCENT_COS_SECRET_ID": ""})
+    @patch.object(sync, "fetch", side_effect=fetch)
+    def test_release_prunes_only_obsolete_and_rollback_restores_complete_snapshot(self, network):
+        old = (self.root / a.MAIN).read_bytes()
+        old_state = (self.root / "search_state.json").read_bytes()
+        sync.sync(self.root, {}, publish=True)
+        self.assertTrue(eggtv_publish.commit_release(self.root))
+        manifest = self.root / r.MANIFEST
+        versions = r.unpack(json.loads(manifest.read_bytes()))
+        self.assertEqual(len(versions), 6)
+        self.assertEqual(r.tracked_assets(self.root), set().union(*(keys for _, keys in versions)))
+        self.assertEqual((self.root / "jar/spider.jar").read_bytes(), b"local-only")
+        times = {p: p.stat().st_mtime_ns for p in (manifest, self.root / a.MAIN, self.root / "search_state.json")}
+        sync.sync(self.root, {}, publish=True)
+        self.assertEqual(times, {p: p.stat().st_mtime_ns for p in times})
+        self.assertFalse(eggtv_publish.commit_release(self.root))
+        network.reset_mock()
+        sync.sync(self.root, {}, publish=True, restore=True)
+        network.assert_not_called()
+        self.assertTrue(all((self.root / name).read_bytes() == old for name in a.CONFIGS))
+        self.assertEqual((self.root / "search_state.json").read_bytes(), old_state)
+        sync.local_release(self.root)

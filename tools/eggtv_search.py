@@ -67,11 +67,11 @@ def audit_search(sites, options, fetch, previous=None):
     if not 2 <= len(keywords) <= 4 or any(not isinstance(k, str) or not k.strip() for k in keywords):
         raise ValueError("搜索检查需要 2 至 4 个不同的非空关键词")
 
-    previous_rows = {row["key"]: row for row in (previous or {}).get("sources", [])}
+    previous_rows = previous or {}
 
     def check(site):
         row = {"key": site["key"], "name": site["name"], "api": site["api"],
-               "type": site["type"], "probe": "catalog-list-v1", "samples": []}
+               "type": site["type"], "samples": []}
         if site.get("searchable") == 0:
             return dict(row, status="upstream_disabled")
         for keyword in keywords:
@@ -87,7 +87,7 @@ def audit_search(sites, options, fetch, previous=None):
         elif row["status"] != "working":
             prior = previous_rows.get(site["key"], {})
             if (prior.get("api") == site["api"] and prior.get("type") == site["type"]
-                    and prior.get("probe") == row["probe"] and prior.get("disabled_reason")):
+                    and prior.get("disabled_reason")):
                 row["disabled_reason"] = prior["disabled_reason"]
         for sample in row["samples"]:
             sample.pop("identity", None)
@@ -104,7 +104,7 @@ def audit_search(sites, options, fetch, previous=None):
         if site["key"] in disabled:
             site["searchable"] = 0
             site["quickSearch"] = 0
+    state = {row["key"]: {k: row[k] for k in ("api", "type", "disabled_reason")}
+             for row in sorted(rows, key=lambda row: row["key"]) if row["key"] in disabled}
     return updated, {"summary": dict(Counter(row["status"] for row in rows)),
-                     "disabled_search": [dict(key=row["key"], name=row["name"], reason=row["disabled_reason"])
-                                         for row in rows if row["key"] in disabled],
-                     "sources": rows}
+                     "state": state, "sources": rows}

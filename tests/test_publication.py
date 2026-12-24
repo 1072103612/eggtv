@@ -1,71 +1,82 @@
-import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import unquote
 
-from tools import eggtv_sync as sync
-from tools import verify_published as published
+from tests.fixtures import ROOT, copy_release
+from tools import eggtv_assets as a, verify_published as verify
 
 
 class PublicationTests(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
-        self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
-        self.base = "https://cinema.test/site/"
-        script = b"var rule={};"
-        digest = hashlib.sha256(script).hexdigest()
-        self.resource = self.root / f"deps/{digest}/movie.js"
-        self.resource.parent.mkdir(parents=True)
-        self.resource.write_bytes(script)
-        self.tool = self.root / "jar/tool.jar"
-        self.tool.parent.mkdir()
-        self.tool.write_bytes(b"verified-tool")
-        self.config = {"repo": {"raw_base": self.base.rstrip("/"), "publish_dependency_transport": "pages"},
-                       "profiles": {"main": {"publish_output": "config.json"}}}
-        self.payload = {"spider": self.base + "jar/tool.jar;md5;" + sync.md5_file(self.tool),
-                        "sites": [{"key": "film", "type": 3, "name": "电影", "api": self.base + self.resource.relative_to(self.root).as_posix()}]}
-        sync.save_json(self.root / "config.json", self.payload)
-        sync.save_json(self.root / "config_proxy.json", self.payload)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        copy_release(self.root)
 
-    def fetch(self, url):
-        self.assertNotIn("?", url, "Verify the actual original address, not a new subscription")
-        return (self.root / url.removeprefix(self.base)).read_bytes()
+    def test_real_subscription_includes_transitive_modules_and_all_aliases(self):
+        targets = verify.publication_targets(ROOT)
+        for name in a.CONFIGS:
+            self.assertIn(a.PAGES + "/" + name, targets)
+        names = {unquote(url).split("/")[-1] for url in targets}
+        self.assertTrue({"dual.js", "catvod.js", "豆瓣.js"} <= names)
+        self.assertTrue(any(name.startswith("mirror-") for name in names))
+        self.assertNotIn("tvbox_config_local.json", names)
 
-    def test_original_configs_alias_and_all_dependencies_are_verified(self):
-        targets = published.publication_targets(self.root, self.config)
-        self.assertEqual(len(targets), 4)
-        self.assertEqual(published.verify_once(targets, self.fetch), [])
-        errors = published.verify_once(targets, lambda _: b"stale cached bytes")
-        self.assertEqual(len(errors), 4)
+    def test_each_alias_requires_byte_equality(self):
+        body = (self.root / a.MAIN).read_bytes()
+        for name in a.CONFIGS[1:]:
+            path = self.root / name
+            path.write_bytes(body + b" ")
+            with self.assertRaises(ValueError):
+                verify.local_release(self.root)
+            path.write_bytes(body)
 
-    def test_corrupt_local_assets_block_publication_before_network(self):
-        self.resource.write_bytes(b"corrupt")
-        with self.assertRaises(sync.SyncError):
-            published.publication_targets(self.root, self.config)
+    def test_tampered_homepage_is_rejected_even_if_all_copies_match(self):
+        for k, v in (("api", "csp_XBPQ"), ("key", "bad"), ("name", "bad"), ("type", 1)):
+            payload = json.loads((ROOT / a.MAIN).read_bytes())
+            payload["sites"][0][k] = v
+            for name in a.CONFIGS:
+                (self.root / name).write_bytes(a.json_bytes(payload))
+            with self.assertRaises(ValueError):
+                verify.local_release(self.root)
 
-    def test_stale_legacy_subscription_cannot_be_published(self):
-        sync.save_json(self.root / "config_proxy.json", {**self.payload, "wallpaper": "stale"})
-        with self.assertRaisesRegex(sync.SyncError, "旧订阅入口"):
-            published.publication_targets(self.root, self.config)
+    def test_corrupt_transitive_dependency_blocks_network(self):
+        _, keys = verify.local_release(self.root)
+        key = next(k for k in keys if k.endswith("/catvod.js"))
+        (self.root / key).write_bytes(b"corrupt")
+        with self.assertRaises(ValueError):
+            verify.wait_for_publication(self.root, fetch=lambda u: self.fail(u))
 
-    def test_stale_deployment_is_retried_and_report_records_verified_state(self):
-        count = [0]
+    def test_bad_jar_name_and_mixed_hosts_block_release(self):
+        raw = json.loads((self.root / a.MAIN).read_bytes())
+        for key in ("spider", "module"):
+            payload = json.loads(json.dumps(raw))
+            if key == "spider":
+                payload[key] = payload[key].replace("mirror-", "mirror-0")
+            else:
+                payload[key] = "https://other.test/script.js"
+            with self.assertRaises(ValueError):
+                a.verify_assets(payload, lambda k: (self.root / k).read_bytes(), a.asset_base(payload))
+
+    def test_stale_publication_fails_then_retries_with_exact_bytes(self):
+        base, _ = verify.local_release(self.root)
+        first = a.PAGES + "/" + a.MAIN
+        attempts = []
 
         def fetch(url):
-            count[0] += 1
-            return b"old" if count[0] <= 4 else self.fetch(url)
-        delays = []
-        result = published.wait_for_publication(self.root, self.config, fetch=fetch,
-                                               clock=lambda: 0, sleep=delays.append)
-        self.assertEqual(result["status"], "verified")
-        self.assertEqual(result["attempts"], 2)
-        self.assertEqual(len(delays), 1)
-        self.assertTrue(sync.load_json(self.root / "publication_report.json")["original_urls"])
+            if url == first:
+                attempts.append(url)
+                if len(attempts) < 3:
+                    return b"old"
+            key = url.removeprefix((a.PAGES if url.endswith(tuple(a.CONFIGS)) else base) + "/")
+            return (self.root / unquote(key)).read_bytes()
 
-    def test_unavailable_original_url_fails_the_check_and_saves_diagnostics(self):
-        ticks = iter([0, 2])
-        with self.assertRaisesRegex(sync.SyncError, "发布后验证失败"):
-            published.wait_for_publication(self.root, self.config, timeout=1,
-                                          fetch=lambda _: b"wrong", clock=lambda: next(ticks))
-        self.assertEqual(sync.load_json(self.root / "publication_report.json")["status"], "failed")
+        with self.assertRaises(ValueError):
+            verify.wait_for_publication(self.root, timeout=0, fetch=fetch)
+        report = self.root / ".artifacts/publication_report.json"
+        self.assertEqual(json.loads(report.read_bytes())["errors"][0]["url"], first)
+        verify.wait_for_publication(self.root, timeout=10, interval=0, fetch=fetch)
+        self.assertEqual(json.loads(report.read_bytes())["errors"], [])
+        self.assertEqual(len(attempts), 3)

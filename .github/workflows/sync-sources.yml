@@ -1,117 +1,99 @@
 name: Sync Sources
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - eggtv_sync.json
-      - tools/eggtv_sync.py
-      - tools/build_cdn.py
-      - tools/eggtv_speedtest.py
-      - tools/eggtv_search.py
-      - tools/drpy-compat-prefix.js
-      - tools/eggtv_publish.py
-      - tools/verify_published.py
-      - tools/playback_policy.py
-      - tests/**
-      - .github/workflows/sync-sources.yml
-  workflow_dispatch:
-    inputs:
-      profile:
-        description: "Profile name, for example tvbox or jsm. Leave empty to sync all."
-        required: false
-        type: string
-      upstream_url:
-        description: "Optional temporary upstream URL override."
-        required: false
-        type: string
   schedule:
     - cron: "13 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      upstream_url:
+        description: "临时上游地址（填写后只生成预览，禁止发布）"
+        type: string
+        required: false
+      rollback:
+        description: "回滚到上一次主订阅版本"
+        type: boolean
+        default: false
 
-concurrency:
-  group: eggtv-sync-main
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
-  sync:
+  preview:
+    if: inputs.upstream_url != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Isolated preview
+        env:
+          INPUT_URL: ${{ inputs.upstream_url }}
+        run: python tools/eggtv_sync.py --dry-run --upstream-url="$INPUT_URL"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tvbox-preview
+          path: .artifacts/
+
+  release:
+    if: github.ref == 'refs/heads/main' && inputs.upstream_url == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     permissions:
       contents: write
+      pages: write
+    concurrency:
+      group: eggtv-sync-main
+      cancel-in-progress: false
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          ref: main
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-
-      - name: Verify sync protections
-        run: python3 -m unittest discover -s tests -v
-
-      - name: Sync sources
-        id: sync
-        continue-on-error: true
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -v
+      - name: Verify candidate and publish assets before switching COS subscriptions
         env:
-          INPUT_PROFILE: ${{ inputs.profile }}
-          INPUT_UPSTREAM_URL: ${{ inputs.upstream_url }}
+          TENCENT_COS_SECRET_ID: ${{ secrets.TENCENT_COS_SECRET_ID }}
+          TENCENT_COS_SECRET_KEY: ${{ secrets.TENCENT_COS_SECRET_KEY }}
+          TENCENT_COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
+          TENCENT_COS_REGION: ${{ secrets.TENCENT_COS_REGION }}
+          TENCENT_COS_BASE_URL: ${{ secrets.TENCENT_COS_BASE_URL }}
+          ROLLBACK: ${{ inputs.rollback }}
         run: |
-          set -eu
-          if [ -n "${INPUT_PROFILE:-}" ]; then
-            if [ -n "${INPUT_UPSTREAM_URL:-}" ]; then
-              python3 tools/eggtv_sync.py --no-proxy sync "$INPUT_PROFILE" --upstream-url "$INPUT_UPSTREAM_URL"
-            else
-              python3 tools/eggtv_sync.py --no-proxy sync "$INPUT_PROFILE"
-            fi
+          if [ "$ROLLBACK" = true ]; then
+            python tools/eggtv_sync.py --publish --rollback
           else
-            python3 tools/eggtv_sync.py --no-proxy sync --all
+            python tools/eggtv_sync.py --publish
           fi
-
-      - name: Build complete accelerated subscriptions
-        run: python3 tools/build_cdn.py
-
-      - name: Validate prepared configuration files
+      - name: Commit and publish changed files once
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python3 tools/verify_published.py --local-only
-          node --version
-          python3 -m unittest tests.test_drpy_runtime -v
-
-      - name: Commit changes
-        run: |
-          set -eu
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 tools/eggtv_publish.py
-
-      - name: Verify original subscriptions after publication
-        run: python3 tools/verify_published.py --timeout 300 --interval 10
-
-      - name: Measure published source response speed
-        id: speed
-        run: python3 tools/eggtv_sync.py --no-proxy speedtest --location "GitHub 云端（仅供参考）"
-
-      - name: Save response report
-        if: ${{ always() && (steps.speed.outcome == 'success' || steps.speed.outcome == 'failure') }}
-        run: |
-          python3 tools/eggtv_publish.py --message "chore(health): refresh published source checks"
-
-      - name: Report upstream synchronization failure
-        if: ${{ always() && steps.sync.outcome == 'failure' }}
-        run: |
-          echo "Some sources could not be updated; failed profiles kept their previous configuration. See sync_report.json and the publication steps for the status of successful profiles."
-          exit 1
-
-      - name: Retain diagnostic reports
+          python tools/verify_published.py --local-only
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          before=$(git rev-parse HEAD)
+          python tools/eggtv_publish.py
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then
+            git push origin HEAD:refs/heads/main
+            echo '已发布 1 个订阅提交' >> "$GITHUB_STEP_SUMMARY"
+            # GITHUB_TOKEN pushes do not trigger a branch-based Pages build.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          else
+            echo '订阅无变化，0 提交' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Verify original subscriptions
+        run: python tools/verify_published.py
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: source-health-reports
-          path: |
-            sync_report.json
-            search_health_*.json
-            speed_report.json
-            publication_report.json
+          name: tvbox-diagnostics
+          path: .artifacts/*.json
           if-no-files-found: ignore

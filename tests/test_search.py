@@ -72,25 +72,25 @@ class SearchTests(unittest.TestCase):
 
         def unavailable(_):
             raise RuntimeError("timeout")
-        sites, report = audit_search([self.site], self.options, unavailable, previous=previous)
+        sites, report = audit_search([self.site], self.options, unavailable, previous=previous["state"])
         self.assertEqual(sites[0]["searchable"], 0)
         self.assertEqual(report["sources"][0]["status"], "unavailable")
-        self.assertEqual(report["disabled_search"][0]["reason"], "unsupported")
+        self.assertEqual(report["state"]["movie"]["disabled_reason"], "unsupported")
         changed_api = dict(self.site, api="https://new.test/vod")
-        sites, _ = audit_search([changed_api], self.options, unavailable, previous=previous)
+        sites, _ = audit_search([changed_api], self.options, unavailable, previous=previous["state"])
         self.assertEqual(sites[0]["searchable"], 1)
-        previous["sources"][0].pop("probe")
-        sites, _ = audit_search([self.site], self.options, unavailable, previous=previous)
-        self.assertEqual(sites[0]["searchable"], 1, "Do not inherit failure evidence from a different query method")
+        previous["state"]["movie"]["type"] = 0
+        sites, _ = audit_search([self.site], self.options, unavailable, previous=previous["state"])
+        self.assertEqual(sites[0]["searchable"], 1, "Do not inherit failure evidence from a different catalog type")
 
     def test_verified_recovery_clears_previous_pause(self):
         _, previous = audit_search([self.site], self.options, lambda _: "暂不支持搜索".encode())
         def working(url):
             keyword = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["wd"][0]
             return json.dumps({"list": [{"vod_id": keyword, "vod_name": keyword}]}).encode()
-        sites, report = audit_search([self.site], self.options, working, previous=previous)
+        sites, report = audit_search([self.site], self.options, working, previous=previous["state"])
         self.assertEqual(sites[0]["searchable"], 1)
-        self.assertEqual(report["disabled_search"], [])
+        self.assertEqual(report["state"], {})
 
     def test_javascript_sources_are_not_misclassified_by_http_probe(self):
         site = dict(self.site, type=3, api="csp_Demo")
