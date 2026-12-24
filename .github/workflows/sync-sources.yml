@@ -85,7 +85,7 @@ jobs:
             git push origin HEAD:refs/heads/main
             echo '已发布 1 个订阅提交' >> "$GITHUB_STEP_SUMMARY"
             # GITHUB_TOKEN pushes do not trigger a branch-based Pages build.
-            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || echo "::warning::Pages build trigger returned non-zero; relying on verify_published.py"
           else
             echo '订阅无变化，0 提交' >> "$GITHUB_STEP_SUMMARY"
           fi
