@@ -20,7 +20,8 @@ def site(key, api="csp_Duboku"):
 
 def upstream():
     return {"spider": f"./jar/spider.jar;md5;{MD5}", "lives": ["drop"],
-            "sites": [site("4k-TV"), site(a.HOME, "./js/豆瓣.js"), site(a.SOURCE),
+            "sites": [site("4k-TV"), site(a.HOME, "./js/豆瓣.js"), site("独播影视"),
+                      dict(site("天堂", "csp_AppDrama"), name="天堂 • APP", ext={"appName": "电影天堂"}),
                       site("新闪雷"), site("Film", "./py/movie.py"), site("Film"),
                       site("Ext", "./cfg.json")]}
 

@@ -45,17 +45,19 @@ def clean(payload, profile):
             continue
         sites.setdefault(key, site)
 
-    if assets.SOURCE not in sites:
-        raise ValueError("上游缺少独播影视")
     original = sites.pop(assets.HOME, None)
-    home = dict(sites[assets.SOURCE], key=assets.HOME, name=assets.TITLE)
     fallback = profile["homepage_fallback"]
+    source_key = fallback["source_key"]
+    source_api = fallback.get("source_api")
+    title = profile["rename_first"]
+    source = assets.home_source(sites, source_key, source_api)
+    home = dict(source, key=assets.HOME, name=title)
     if original and original.get("type") == 3:
         key = fallback["keep_original_as"]
         sites[key] = dict(original, key=key, name=fallback["diagnostic_name"], searchable=0, quickSearch=0)
     cleaned = {k: v for k, v in payload.items() if k not in rules["drop_fields"]}
     cleaned["sites"] = [home, *sites.values()]
-    assets.check_home(cleaned)
+    assets.check_home(cleaned, profile)
     return cleaned
 
 
@@ -69,11 +71,11 @@ def candidate(settings, previous, override, base, report):
         try:
             upstream = json.loads(fetch(source))
             payload = clean(upstream, profile)
-            payload, files = assets.bundle(payload, source, base, fetch)
+            payload, files = assets.bundle(payload, source, base, fetch, profile)
             options = settings["search_check"]
             payload["sites"], audit = audit_search(
                 payload["sites"], options, lambda url: fetch(url, options["timeout"]), previous)
-            if assets.verify_assets(payload, files.__getitem__, base) != set(files):
+            if assets.verify_assets(payload, files.__getitem__, base, profile) != set(files):
                 raise ValueError("依赖引用与候选文件不符")
             attempt.update(sites_before=len(upstream["sites"]), sites_after=len(payload["sites"]))
             report["search"] = audit

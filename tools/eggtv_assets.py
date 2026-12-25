@@ -13,7 +13,7 @@ PAGES = "https://1072103612.github.io/eggtv"
 MAIN = "tvbox_config.json"
 CONFIGS = (MAIN, "tvbox_config_proxy.json", "tvbox_config_cdn.json",
            "tvbox_config_accelerated.json", "tvbox_config_accelerated_alt.json")
-HOME, TITLE, SOURCE = "drpy_js_豆瓣", "欢迎来到蛋壳影院", "独播影视"
+HOME = "drpy_js_豆瓣"
 JAR = re.compile(r"jar/mirror-([a-f0-9]{32})\.jar")
 DEP = re.compile(r"deps/([a-f0-9]{64})/([^/\\:\x00-\x1f]+(?:\.js|\.py|\.json))")
 IMPORT = re.compile(r"""\b(?:from\s*|import\s*(?:\(\s*)?)(["'])((?:https?://|\.{0,2}/)[^"'\r\n]+|[\w@./-]+\.(?:js|json|py))\1""")
@@ -24,9 +24,22 @@ def json_bytes(obj):
 
 
 def check_profile(profile):
-    if (profile.get("first_site_key"), profile.get("rename_first"),
-            profile.get("homepage_fallback", {}).get("source_key")) != (HOME, TITLE, SOURCE):
-        raise ValueError("首页设置必须固定为豆瓣入口、蛋壳欢迎语和独播影视")
+    if not isinstance(profile, dict) or profile.get("first_site_key") != HOME:
+        raise ValueError(f"首页 first_site_key 必须固定为 {HOME}")
+
+    def require_text(obj, field):
+        value = obj.get(field)
+        if not isinstance(value, str) or not value.strip() or value != value.strip():
+            raise ValueError(f"首页设置 {field} 必须为非空字符串且首尾不能有空白")
+
+    require_text(profile, "rename_first")
+    fallback = profile.get("homepage_fallback")
+    if not isinstance(fallback, dict):
+        raise ValueError("首页设置 homepage_fallback 必须为对象")
+    for field in ("source_key", "keep_original_as", "diagnostic_name"):
+        require_text(fallback, field)
+    if fallback.get("source_api") is not None:
+        require_text(fallback, "source_api")
 
 
 def check_sites(payload):
@@ -39,14 +52,36 @@ def check_sites(payload):
             raise ValueError("站点缺少标识、名称或接口")
 
 
-def check_home(payload):
+def home_source(sites, source_key, source_api):
+    if source_key not in sites:
+        raise ValueError(f"站点列表缺少首页来源 {source_key}")
+    source = sites[source_key]
+    if source.get("type") != 3:
+        raise ValueError(f"首页来源 {source_key} 的 type 必须为 3")
+    if source_api is not None and source["api"] != source_api:
+        raise ValueError(f"首页来源 {source_key} 的接口与 source_api 不符，预期为 {source_api}")
+    return source
+
+
+def check_home(payload, profile=None):
     check_sites(payload)
-    sites = payload["sites"]
-    source = next((s for s in sites if s["key"] == SOURCE), None)
-    if (not source or source["api"] != "csp_Duboku" or source.get("type") != 3
-            or sites[0] != dict(source, key=HOME, name=TITLE)
-            or len({s["key"] for s in sites}) != len(sites) or "lives" in payload):
-        raise ValueError("首页或清洗校验失败，必须使用独播影视 csp_Duboku")
+    home, *others = payload["sites"]
+    sites = {s["key"]: s for s in others}
+    if len(sites) != len(others) or home["key"] in sites or "lives" in payload:
+        raise ValueError("站点标识重复或仍含直播配置")
+    if home["key"] != HOME or home.get("type") != 3:
+        raise ValueError(f"首页入口必须为 {HOME} 且 type 为 3")
+
+    # Historical releases retain their own source and display name.
+    if profile is None:
+        if not any(s.get("type") == 3 and home == dict(s, key=HOME, name=home["name"]) for s in others):
+            raise ValueError("首页与其余站点中的任何来源都不匹配")
+    else:
+        check_profile(profile)
+        fallback = profile["homepage_fallback"]
+        source = home_source(sites, fallback["source_key"], fallback.get("source_api"))
+        if home != dict(source, key=HOME, name=profile["rename_first"]):
+            raise ValueError("首页与配置的来源或显示名不符")
 
 
 def dex_classes(data):
@@ -113,9 +148,9 @@ def rewrite_imports(body, resolve):
     return IMPORT.sub(replace, body.decode("utf-8")).encode()
 
 
-def bundle(payload, source, base, fetch):
+def bundle(payload, source, base, fetch, profile=None):
     """Build in memory. Compute each parent hash only after rewriting its children."""
-    check_home(payload)
+    check_home(payload, profile)
     assets, urls, active = {}, {}, set()
     spider, marker, digest = payload["spider"].partition(";md5;")
     if not marker or not re.fullmatch("[a-fA-F0-9]{32}", digest):
@@ -173,8 +208,8 @@ def object_key(url, base, pattern):
     return key
 
 
-def verify_assets(payload, read, base):
-    check_home(payload)
+def verify_assets(payload, read, base, profile=None):
+    check_home(payload, profile)
     url, _, digest = payload["spider"].partition(";md5;")
     jar = object_key(url, base, JAR)
     if jar != f"jar/mirror-{digest}.jar":

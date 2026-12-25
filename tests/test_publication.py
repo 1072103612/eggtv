@@ -34,7 +34,7 @@ class PublicationTests(unittest.TestCase):
             path.write_bytes(body)
 
     def test_tampered_homepage_is_rejected_even_if_all_copies_match(self):
-        for k, v in (("api", "csp_XBPQ"), ("key", "bad"), ("name", "bad"), ("type", 1)):
+        for k, v in (("api", "csp_XBPQ"), ("key", "bad"), ("name", "   "), ("type", 1)):
             payload = json.loads((ROOT / a.MAIN).read_bytes())
             payload["sites"][0][k] = v
             for name in a.CONFIGS:
