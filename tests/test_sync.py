@@ -5,7 +5,8 @@ import unittest
 import zipfile
 from copy import deepcopy
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import call, patch
+from urllib.error import HTTPError, URLError
 
 from tests.fixtures import BACKUP, JAR, MD5, PRIMARY, SETTINGS, fetch, site, upstream
 from tools import eggtv_assets as a, eggtv_sync as sync
@@ -14,6 +15,38 @@ PROFILE = SETTINGS["tvbox"]
 
 
 class SyncTests(unittest.TestCase):
+    @patch("time.sleep")
+    def test_fetch_retries_transient_failures(self, sleep):
+        errors = [URLError("reset"), HTTPError(PRIMARY, 503, "", {}, None), b"ok"]
+        with patch.object(sync, "read_url", side_effect=errors) as read:
+            self.assertEqual(sync.fetch(PRIMARY), b"ok")
+        self.assertEqual(read.call_args_list, [call(PRIMARY, 60)] * 3)
+        self.assertEqual(sleep.call_args_list, [call(1), call(2)])
+
+    @patch("time.sleep")
+    def test_fetch_permanent_errors_and_short_timeout(self, sleep):
+        url = "https://preview.test/menu?token=hidden"
+        for code in (403, 404):
+            with patch.object(sync, "read_url", side_effect=HTTPError(url, code, "", {}, None)) as read:
+                with self.assertRaises(OSError) as error:
+                    sync.fetch(url)
+                self.assertEqual(str(error.exception), f"HTTP {code} preview.test/menu")
+                read.assert_called_once_with(url, 60)
+        with patch.object(sync, "read_url", side_effect=URLError("slow")) as read:
+            with self.assertRaises(URLError):
+                sync.fetch(url, timeout=10)
+            read.assert_called_once_with(url, 10)
+        sleep.assert_not_called()
+
+    def test_candidate_reports_each_failure_without_tokens(self):
+        report = {}
+        errors = [TimeoutError("slow"), OSError("HTTP 403 cdn.jsdelivr.net/spider.jar?token=hidden")]
+        with patch.object(sync, "fetch", side_effect=errors), self.assertRaises(ValueError) as error:
+            sync.candidate(SETTINGS, {}, "", a.PAGES, report)
+        self.assertIn("raw.githubusercontent.com: TimeoutError: slow", str(error.exception))
+        self.assertIn("cdn.jsdelivr.net: OSError: HTTP 403", str(error.exception))
+        self.assertNotIn("hidden", str(error.exception) + str(report))
+
     def test_rules_and_native_home(self):
         raw = upstream()
         raw["sites"][1]["name"] = "搜索 • 豆瓣"

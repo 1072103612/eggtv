@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, patch
-from urllib.error import HTTPError
+from unittest.mock import MagicMock, call, patch
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 
 from tests.fixtures import PRIMARY, ROOT, SETTINGS, copy_release, fetch, upstream
@@ -121,7 +121,51 @@ class CosTests(unittest.TestCase):
         self.assertEqual(events[-1], ("PUT", "/" + a.MAIN))
         self.assertEqual({k[1:] for _, k in events[-6:]}, set(configs))
 
-    def test_public_read_failure_blocks_all_config_puts(self):
+    @patch("time.sleep")
+    def test_put_retries_with_fresh_signatures(self, sleep):
+        client = cos.Cos.from_env()
+        client.open = MagicMock(side_effect=[TimeoutError(), HTTPError("", 502, "", {}, None), response()])
+        with patch("time.time", side_effect=[100, 101, 103]):
+            client.request("PUT", "jar/a", b"jar", cos.IMMUTABLE)
+        self.assertEqual(sleep.call_args_list, [call(1), call(2)])
+        for sent, now in zip(client.open.call_args_list, [100, 101, 103], strict=True):
+            self.assertEqual(sent.kwargs, {"timeout": 120})
+            auth = sent.args[0].get_header("Authorization")
+            self.assertIn(f"q-sign-time={now - 60};{now + 900}&", auth)
+            self.assertIn("q-header-list=cache-control;content-md5;content-type;host&", auth)
+
+    @patch("time.sleep")
+    def test_put_exhaustion_reports_only_key_and_reason(self, sleep):
+        client = cos.Cos.from_env()
+        client.open = MagicMock(side_effect=TimeoutError("unit-key"))
+        with self.assertRaisesRegex(OSError, "^COS PUT 失败 jar/a: TimeoutError$"):
+            client.request("PUT", "jar/a", b"jar", cos.IMMUTABLE)
+        self.assertEqual(client.open.call_count, 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    @patch("time.sleep")
+    def test_head_permanent_http_errors(self, sleep):
+        client = cos.Cos.from_env()
+        for code in (403, 404):
+            client.open = MagicMock(side_effect=HTTPError("", code, "", {}, None))
+            with self.assertRaises(HTTPError):
+                client.request("HEAD", "jar/a")
+            client.open.assert_called_once()
+            self.assertEqual(client.open.call_args.kwargs["timeout"], 60)
+        sleep.assert_not_called()
+
+    @patch("time.sleep")
+    def test_public_get_retries_only_the_failed_read(self, sleep):
+        client = cos.Cos.from_env()
+        failed = response()
+        failed.read.side_effect = URLError("reset")
+        client.open = MagicMock(side_effect=[response(b"jar"), failed, response(b"jar")])
+        client.publish({"jar/a": b"jar"}, {})
+        self.assertEqual(client.open.call_args_list[1:], [call(client.base + "/jar/a", timeout=60)] * 2)
+        sleep.assert_called_once_with(1)
+
+    @patch("time.sleep")
+    def test_public_read_failure_blocks_all_config_puts(self, sleep):
         for data in (b"bad", b"", b"longer"):
             client = cos.Cos.from_env()
             client.open = MagicMock(return_value=response(data))
@@ -130,6 +174,9 @@ class CosTests(unittest.TestCase):
                 client.publish({"jar/a": b"jar"}, {a.MAIN: b"{}"})
             client.request.assert_called_once_with("HEAD", "jar/a")
 
+            client.open.assert_called_once()
+        sleep.assert_not_called()
+
     def test_permission_error_is_not_a_missing_object(self):
         client = cos.Cos.from_env()
         client.request = MagicMock(side_effect=HTTPError("", 403, "forbidden", {}, None))
@@ -137,7 +184,8 @@ class CosTests(unittest.TestCase):
             client.publish({"jar/a": b"jar"}, {a.MAIN: b"{}"})
         client.request.assert_called_once_with("HEAD", "jar/a")
 
-    def test_upload_or_public_failure_never_promotes_candidate(self):
+    @patch("time.sleep")
+    def test_upload_or_public_failure_never_promotes_candidate(self, sleep):
         with tempfile.TemporaryDirectory() as tmp, patch.object(sync, "fetch", side_effect=fetch), \
                 patch.object(sync.retention, "tracked_assets", return_value=set()):
             root = Path(tmp)

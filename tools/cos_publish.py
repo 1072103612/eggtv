@@ -2,6 +2,7 @@
 import base64
 import hashlib
 import hmac
+from http.client import HTTPException
 import os
 import re
 import time
@@ -11,6 +12,18 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 IMMUTABLE = "public, max-age=31536000, immutable"
 SHORT = "public, max-age=300"
+
+
+def retry_transient(operation, attempts=3):
+    # URLError (including HTTPError) and TimeoutError are OSError subclasses.
+    for attempt in range(1, attempts + 1):
+        try:
+            return operation()
+        except (OSError, HTTPException) as exc:
+            if attempt == attempts or (isinstance(exc, HTTPError) and
+                                       exc.code not in (408, 429) and not 500 <= exc.code < 600):
+                raise
+            time.sleep(attempt)
 
 
 def authorization(method, key, headers, secret_id, secret_key, now):
@@ -65,12 +78,23 @@ class Cos:
             headers.update({"cache-control": cache,
                             "content-type": mime.get(key.rsplit(".", 1)[-1], "application/octet-stream"),
                             "content-md5": base64.b64encode(hashlib.md5(body).digest()).decode()})
-        headers["authorization"] = authorization(method, key, headers, self._sid, self._secret, int(time.time()))
-        req = Request(f"https://{self.host}/{quote(key)}", data=body, method=method, headers=headers)
-        with self.open(req, timeout=60) as response:
-            if response.status != 200:
-                raise ValueError(f"COS {method} 失败 {key}")
-            return int(response.headers.get("Content-Length", -1))
+
+        def send():
+            auth = authorization(method, key, headers, self._sid, self._secret, int(time.time()))
+            req = Request(f"https://{self.host}/{quote(key)}", data=body, method=method, headers=headers)
+            req.add_header("Authorization", auth)
+            with self.open(req, timeout=120 if method == "PUT" else 60) as response:
+                if response.status != 200:
+                    raise ValueError(f"COS {method} 失败 {key}")
+                return int(response.headers.get("Content-Length", -1))
+
+        try:
+            return retry_transient(send)
+        except (OSError, HTTPException) as exc:
+            if method != "PUT":
+                raise
+            reason = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            raise OSError(f"COS PUT 失败 {key}: {reason}") from None
 
     def publish(self, assets, configs):
         uploaded = 0
@@ -83,10 +107,13 @@ class Cos:
                     raise
             self.request("PUT", key, body, IMMUTABLE)
             uploaded += 1
-        for key, body in assets.items():
+
+        def verify(key, body):
             with self.open(f"{self.base}/{quote(key)}", timeout=60) as response:
                 if response.status != 200 or response.read(len(body) + 1) != body:
                     raise ValueError(f"COS 公网内容或大小不符 {key}")
+        for key, body in assets.items():
+            retry_transient(lambda: verify(key, body))
         # Switch the main subscription last, after every immutable object is public.
         for key in sorted(configs, key=lambda name: name == "tvbox_config.json"):
             self.request("PUT", key, configs[key], SHORT)

@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -10,13 +11,13 @@ from urllib.parse import quote, urlsplit
 
 if __package__:
     from . import eggtv_assets as assets, retention
-    from .cos_publish import Cos
+    from .cos_publish import Cos, retry_transient
     from .eggtv_search import audit_search
     from .verify_published import local_release, read_url
 else:
     import eggtv_assets as assets
     import retention
-    from cos_publish import Cos
+    from cos_publish import Cos, retry_transient
     from eggtv_search import audit_search
     from verify_published import local_release, read_url
 
@@ -25,8 +26,9 @@ def fetch(url, timeout=60):
     parsed = urlsplit(url)
     if parsed.scheme not in ("https", "http") or not parsed.hostname or parsed.username:
         raise ValueError("仅支持 HTTP(S) 上游")
+    target = parsed._replace(path=quote(parsed.path, safe="/%:@+")).geturl()
     try:
-        return read_url(parsed._replace(path=quote(parsed.path, safe="/%:@+")).geturl(), timeout)
+        return retry_transient(lambda: read_url(target, timeout), attempts=3 if timeout >= 30 else 1)
     except HTTPError as exc:
         raise OSError(f"HTTP {exc.code} {parsed.hostname}{parsed.path}") from exc
 
@@ -82,8 +84,10 @@ def candidate(settings, previous, override, base, report):
             return payload, files, audit["state"]
         except Exception as exc:
             # Retry a whole source, never combine its menu with another source's Jar.
-            attempt["error"] = f"{type(exc).__name__}: {exc}"[:500]
-    raise ValueError("所有上游均未通过校验，保留上一版")
+            reason = re.split(r"(?i)https?://|[?\r\n]|(?:token|secret|password|authorization|api[_-]?key)\s*[:=]|bearer ", str(exc), 1)[0]
+            attempt["error"] = f"{type(exc).__name__}: {reason}"[:180]
+    details = "; ".join(f"{a['host']}: {a['error']}" for a in attempts)
+    raise ValueError(f"所有上游均未通过校验，保留上一版：{details}")
 
 
 def rollback(root, base, report):
@@ -187,6 +191,8 @@ def main():
                    f"COS 已验证 {report.get('cos', {}).get('verified', 0)} · "
                    f"清理 {report.get('pruned', {}).get('files', 0)} 个文件")
         print(summary)
+        if report["status"] == "failed" and "error" in report:
+            print(f"同步失败：{report['error']}")
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
                 print(summary, file=stream)

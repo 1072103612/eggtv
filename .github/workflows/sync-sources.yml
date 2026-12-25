@@ -37,6 +37,7 @@ jobs:
         if: always()
         with:
           name: tvbox-preview
+          include-hidden-files: true
           path: .artifacts/
 
   release:
@@ -95,5 +96,6 @@ jobs:
         if: always()
         with:
           name: tvbox-diagnostics
+          include-hidden-files: true
           path: .artifacts/*.json
           if-no-files-found: ignore
