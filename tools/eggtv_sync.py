@@ -7,7 +7,8 @@ import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 if __package__:
     from . import eggtv_assets as assets, retention
@@ -31,6 +32,54 @@ def fetch(url, timeout=60):
         return retry_transient(lambda: read_url(target, timeout), attempts=3 if timeout >= 30 else 1)
     except HTTPError as exc:
         raise OSError(f"HTTP {exc.code} {parsed.hostname}{parsed.path}") from exc
+
+
+def github_raw_base(url):
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return None
+    parts = parsed.path.removeprefix("/").split("/")
+    if (parsed.scheme != "https" or parsed.netloc != "raw.githubusercontent.com"
+            or len(parts) < 4 or any(unquote(part) in ("", ".", "..") for part in parts)):
+        return None
+    owner, repo, ref = parts[:3]
+    return owner, repo, unquote(ref), f"https://raw.githubusercontent.com/{owner}/{repo}/{ref}/"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def fetch_github_api(owner, repo, ref, rel_path, timeout=60):
+    if (not all(re.fullmatch(r"[\w.-]+", name) and name not in (".", "..") for name in (owner, repo))
+            or re.search(r"[\\?#\x00-\x1f\x7f]", rel_path)
+            or any(part in ("", ".", "..") for part in rel_path.split("/"))):
+        raise ValueError("无效的 GitHub 路径")
+    url = (f"https://api.github.com/repos/{owner}/{repo}/contents/"
+           f"{quote(rel_path, safe='/')}?ref={quote(ref, safe='')}")
+    request = Request(url, headers={
+        "Accept": "application/vnd.github.raw+json",
+        "User-Agent": "eggtv-sync/2",
+        "X-GitHub-Api-Version": "2022-11-28",
+    })
+    token = os.getenv("GITHUB_TOKEN") or os.getenv("GH_TOKEN")
+    if token:
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
+    opener = build_opener(NoRedirect())
+
+    def read():
+        with opener.open(request, timeout=timeout) as response:
+            data = response.read(16 * 1024**2 + 1)
+            if response.status != 200 or len(data) > 16 * 1024**2:
+                raise ValueError("文件过大或响应不完整")
+            return data
+
+    try:
+        return retry_transient(read, attempts=3 if timeout >= 30 else 1)
+    except HTTPError as exc:
+        raise OSError(f"HTTP {exc.code} api.github.com/repos/{owner}/{repo}/contents/{rel_path}") from None
 
 
 def clean(payload, profile):
@@ -63,17 +112,36 @@ def clean(payload, profile):
     return cleaned
 
 
+def candidate_sources(profile, override):
+    if override:
+        yield urlsplit(override).hostname, override, fetch
+        return
+    primary = profile["upstream_url"]
+    for source in [primary, *profile["upstream_fallback_urls"]]:
+        yield urlsplit(source).hostname, source, fetch
+
+    raw = github_raw_base(primary)
+    if raw:
+        owner, repo, ref, prefix = raw
+
+        def load(url):
+            if url.startswith(prefix) and "?" not in url and "#" not in url:
+                return fetch_github_api(owner, repo, ref, unquote(url[len(prefix):]))
+            return fetch(url)
+
+        yield "api.github.com", primary, load
+
+
 def candidate(settings, previous, override, base, report):
     profile = settings["tvbox"]
-    sources = [override] if override else [profile["upstream_url"], *profile["upstream_fallback_urls"]]
     attempts = report["attempts"] = []
-    for source in sources:
-        attempt = {"host": urlsplit(source).hostname}
+    for host, source, load in candidate_sources(profile, override):
+        attempt = {"host": host}
         attempts.append(attempt)
         try:
-            upstream = json.loads(fetch(source))
+            upstream = json.loads(load(source))
             payload = clean(upstream, profile)
-            payload, files = assets.bundle(payload, source, base, fetch, profile)
+            payload, files = assets.bundle(payload, source, base, load, profile)
             options = settings["search_check"]
             payload["sites"], audit = audit_search(
                 payload["sites"], options, lambda url: fetch(url, options["timeout"]), previous)

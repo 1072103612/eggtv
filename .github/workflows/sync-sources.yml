@@ -61,6 +61,7 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - name: Verify candidate and publish assets before switching COS subscriptions
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           TENCENT_COS_SECRET_ID: ${{ secrets.TENCENT_COS_SECRET_ID }}
           TENCENT_COS_SECRET_KEY: ${{ secrets.TENCENT_COS_SECRET_KEY }}
           TENCENT_COS_BUCKET: ${{ secrets.TENCENT_COS_BUCKET }}
