@@ -52,6 +52,20 @@ class SyncTests(unittest.TestCase):
         self.assertIn("api.github.com: OSError: HTTP 404", str(error.exception))
         self.assertNotIn("hidden", str(error.exception) + str(report))
 
+    def test_drop_popup_fields_from_real_config(self):
+        config = Path(__file__).resolve().parents[1] / "eggtv_sync.json"
+        real_profile = json.loads(config.read_text(encoding="utf-8"))["tvbox"]
+        fields = ("lives", "warningText", "notice", "tips", "alert", "popup")
+        raw = upstream()
+        raw.update(dict.fromkeys(fields, "upstream"))
+
+        result = sync.clean(raw, real_profile)
+
+        for field in fields:
+            self.assertNotIn(field, result)
+        self.assertGreater(len(result["sites"]), 1)
+        a.check_home(result, real_profile)
+
     def test_rules_and_native_home(self):
         raw = upstream()
         raw["sites"][1]["name"] = "搜索 • 豆瓣"
